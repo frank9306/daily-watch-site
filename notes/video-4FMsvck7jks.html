@@ -16,11 +16,18 @@
  <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
 </header>
 <main id="main-content" class="frame" tabindex="-1">
-<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>MiniMax M2.7 和 GPT-5.4 的三类编程实测</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=4FMsvck7jks" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-04-14 · 依据 公开视频简介与章节</p>
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>MiniMax M2.7 和 GPT-5.4 的三类编程实测</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=4FMsvck7jks" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-04-14 · 依据 YouTube 原视频时间戳文稿</p>
 <p>作者选了三个行为差异明显的任务：重做网页、实现浏览器物理模拟、将 Laravel 项目迁移到 Next.js。练习重点是针对每类任务写不同的验收标准。网页适合看交互与视觉，模拟要核对计算逻辑，迁移则要核对既有路由、数据契约和回归。</p>
 <div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
  A[&quot;准备三个任务&quot;] --&gt; B[&quot;给模型相同输入&quot;] --&gt; C[&quot;各用对应标准验收&quot;] --&gt; D[&quot;记录结果与成本&quot;]
-</pre></div><h2>动手练习</h2>
+</pre></div><h2>原视频讲解</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=4FMsvck7jks&amp;t=134s">2:14</a> <strong>把基准放在实操之前</strong>。作者先介绍编程基准，再用三类自己准备的任务复核，强调榜单与实际交付分别提供证据。</li>
+<li><a href="https://www.youtube.com/watch?v=4FMsvck7jks&amp;t=319s">5:19</a> <strong>两边并排核对网页</strong>。MiniMax Agent 和 Codex 分别产出改版，作者以视觉与交互检查网页。可在同一尺寸下留截图及实际操作记录。</li>
+<li><a href="https://www.youtube.com/watch?v=4FMsvck7jks&amp;t=436s">7:16</a> <strong>用可操作控件检验物理应用</strong>。浏览器演示可改变参数并看到结果变化。验收时要实际操作，不应把渲染出来的静态界面算成模拟已经可用。</li>
+<li><a href="https://www.youtube.com/watch?v=4FMsvck7jks&amp;t=626s">10:26</a> <strong>迁移任务要回到原仓库</strong>。作者提供相同的 Laravel 代码库，让两边生成 Next.js 版本。除了能启动，还能通过对照原路由和基本行为找出迁移遗漏。</li>
+</ul>
+<h2>动手练习</h2>
 <p>从这三类里任选一项。写两条可以证实的验收条件，交给两个模型执行，然后按同一标准复核。</p>
 <p>视频定位 4:45 网页；7:00 模拟；9:15 迁移</p>
 <p><a href="https://www.youtube.com/watch?v=4FMsvck7jks">原视频</a></p>

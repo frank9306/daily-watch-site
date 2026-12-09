@@ -16,11 +16,18 @@
  <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
 </header>
 <main id="main-content" class="frame" tabindex="-1">
-<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>Herdr 怎样管理多个常驻终端</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=Ct-mtWqV3Ro" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-08-27 · 依据 视频章节与官方文档</p>
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>Herdr 怎样管理多个常驻终端</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=Ct-mtWqV3Ro" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-08-27 · 依据 YouTube 原视频时间戳文稿</p>
 <p>教程介绍本地工作区、分屏和远程 VPS 会话，也演示了通过 CLI 控制终端。这里需要分清终端界面与它承载的进程。分离界面后，只要底层会话和机器仍在运行，重新连接时就可能继续查看任务。机器重启则涉及另一套恢复能力。</p>
 <div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
  A[&quot;创建工作区&quot;] --&gt; B[&quot;启动任务&quot;] --&gt; C[&quot;分离界面&quot;] --&gt; D[&quot;重连和核对任务状态&quot;]
-</pre></div><h2>动手练习</h2>
+</pre></div><h2>原视频讲解</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=Ct-mtWqV3Ro&amp;t=152s">2:32</a> <strong>用工作区装下多个任务</strong>。多个工作区仍在同一个终端界面下管理。启动 Pi 后，Herdr 能识别当前有 Agent 在运行，便于切回对应任务。</li>
+<li><a href="https://www.youtube.com/watch?v=Ct-mtWqV3Ro&amp;t=351s">5:51</a> <strong>分离界面后检查进程</strong>。作者关闭界面并重新连回，后台进程仍执行。用持续输出日志的小任务即可检查分离与恢复。</li>
+<li><a href="https://www.youtube.com/watch?v=Ct-mtWqV3Ro&amp;t=739s">12:19</a> <strong>辨认实际执行位置</strong>。连接 VPS 后，界面仍在本地而进程在远端启动。检查当前工作目录或主机名，防止把远程结果误当成了本地。</li>
+<li><a href="https://www.youtube.com/watch?v=Ct-mtWqV3Ro&amp;t=835s">13:55</a> <strong>把 Herdr 管理能力接到 Agent 上</strong>。视频介绍可供 Agent 读取的 Skill。应从读状态、列出会话等少量操作开始验证，再给更高权限。</li>
+</ul>
+<h2>动手练习</h2>
 <p>在无敏感数据的练习环境启动一个持续输出日志的进程，测试关闭界面后重新附着时能看到什么。</p>
 <p>视频定位 6:19 终端复用；11:13 远程会话</p>
 <p><a href="https://www.youtube.com/watch?v=Ct-mtWqV3Ro">原视频</a> · <a href="https://herdr.dev/tui/docs/">配套资料</a></p>

@@ -16,11 +16,18 @@
  <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
 </header>
 <main id="main-content" class="frame" tabindex="-1">
-<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>Codex 和 Claude Opus 编程实测如何读</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=c31Ow23mErE" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-02-06 · 依据 公开视频简介与章节</p>
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>Codex 和 Claude Opus 编程实测如何读</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=c31Ow23mErE" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-02-06 · 依据 YouTube 原视频时间戳文稿</p>
 <p>四个任务分别覆盖页面改进、物理模拟、一次性生成小游戏和跨框架迁移。作者用相同的任务描述比较实际结果。阅读时应区分输出看起来完成、可运行和通过既有契约三种证据，尤其在迁移里最后一种经常需要额外回归。</p>
 <div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
  A[&quot;给两组相同任务&quot;] --&gt; B[&quot;运行并保留产物&quot;] --&gt; C[&quot;按预定行为验收&quot;] --&gt; D[&quot;比较差异&quot;]
-</pre></div><h2>动手练习</h2>
+</pre></div><h2>原视频讲解</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=c31Ow23mErE&amp;t=318s">5:18</a> <strong>第一轮使用相同页面和设计要求</strong>。对照两个模型改同一个落地页，作者为本轮加载前端设计 Skill。复现时要记录是否使用同一 Skill，因为它会影响最终结果。</li>
+<li><a href="https://www.youtube.com/watch?v=c31Ow23mErE&amp;t=711s">11:51</a> <strong>模拟任务要实际操作</strong>。演示对比了动画中时空层的实际渲染。看结果时，可分别检查计算或交互是否正确，以及视觉呈现完成得怎么样。</li>
+<li><a href="https://www.youtube.com/watch?v=c31Ow23mErE&amp;t=909s">15:09</a> <strong>独立记录每一轮评分</strong>。网页小游戏环节会改变累计分数。用逐场验收表保存评分理由，便于复查主观选择。</li>
+<li><a href="https://www.youtube.com/watch?v=c31Ow23mErE&amp;t=1027s">17:07</a> <strong>分目录运行迁移结果</strong>。作者在独立目录里分别操作两个 Agent，并启动各自的结果。把通过条件和耗时一起记录，可以解释为什么质量近似的方案仍有不同取舍。</li>
+</ul>
+<h2>动手练习</h2>
 <p>选一个常见工程任务，比较两个代理各自交付的 diff、测试输出和遗漏的行为。</p>
 <p>视频定位 4:17 页面；8:34 模拟；12:50 游戏；15:20 迁移</p>
 <p><a href="https://www.youtube.com/watch?v=c31Ow23mErE">原视频</a></p>

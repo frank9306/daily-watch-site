@@ -16,7 +16,7 @@
  <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
 </header>
 <main id="main-content" class="frame" tabindex="-1">
-<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>DeepSeek Harness 的插件如何接入和卸载</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=9F9x3MufdMQ" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Hugging Face">Hugging Face <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-11-08 · 依据 视频章节与作者说明</p>
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>DeepSeek Harness 的插件如何接入和卸载</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=9F9x3MufdMQ" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Hugging Face">Hugging Face <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-11-08 · 依据 YouTube 原视频时间戳文稿</p>
 <p>视频先介绍 DSH，再拆解 Cordis 如何通过服务、依赖和事件连接插件。工具、系统提示词和 Agent 循环都能以插件接入。插件卸载时，运行时需要清理它此前注册的能力。视频用几个小插件演示加载行为，也展示了一个无需调用模型的自定义循环。</p>
 <div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
  A[&quot;Harness&quot;] --&gt; B[&quot;Cordis 插件系统&quot;]
@@ -24,7 +24,15 @@
  B --&gt; D[&quot;系统提示词&quot;]
  B --&gt; E[&quot;Agent 循环&quot;]
  B --&gt; F[&quot;卸载时清理注册&quot;]
-</pre></div><h2>动手练习</h2>
+</pre></div><h2>原视频讲解</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=9F9x3MufdMQ&amp;t=65s">1:05</a> <strong>桌面端只是入口之一</strong>。作者先展示桌面应用与先前的 Web 界面，再转到运行框架内部。理解这一层次后，可以区分产品界面、Agent 调用循环和可替换模型提供方。</li>
+<li><a href="https://www.youtube.com/watch?v=9F9x3MufdMQ&amp;t=790s">13:10</a> <strong>模型接入也是插件</strong>。作者把模型提供方与 Agent 运行逻辑分开介绍。不同实现放在供应者插件里，核心通过公开服务取所需能力，插件替换时不用修改每处调用。</li>
+<li><a href="https://www.youtube.com/watch?v=9F9x3MufdMQ&amp;t=1067s">17:47</a> <strong>工具插件声明依赖</strong>。示例问候工具依赖工具服务，先等服务挂载，再把自身能力注册进去。依赖装载顺序属于插件框架处理的职责。</li>
+<li><a href="https://www.youtube.com/watch?v=9F9x3MufdMQ&amp;t=1358s">22:38</a> <strong>用上下文管理注册范围</strong>。插件能在自己的上下文下继续挂载其他插件。子级可通过父级上下文拿到依赖，也可以把注册与卸载对应起来。</li>
+<li><a href="https://www.youtube.com/watch?v=9F9x3MufdMQ&amp;t=1819s">30:19</a> <strong>在一个配置档里验证修改</strong>。示例通过 Web profile 的配置补丁添加插件，然后观察服务是否正常生效。实践时可先使用没有外部写操作的样例，分别检查加载、卸载和重新挂载。</li>
+</ul>
+<h2>动手练习</h2>
 <p>用伪代码设计一个只读时钟工具的插件。写出它在加载时提供什么服务，卸载后如何验证工具列表恢复到原状。</p>
 <p><a href="https://www.youtube.com/watch?v=9F9x3MufdMQ">原视频</a> · <a href="https://alejandro-ao.com/blog/one-year-at-hugging-face/">配套资料</a></p>
 </article>

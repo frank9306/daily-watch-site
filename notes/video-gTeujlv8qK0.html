@@ -16,7 +16,7 @@
  <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
 </header>
 <main id="main-content" class="frame" tabindex="-1">
-<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>Pi 如何运行一次编程任务</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=gTeujlv8qK0" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-06-05 · 依据 作者图文</p>
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>Pi 如何运行一次编程任务</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=gTeujlv8qK0" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-06-05 · 依据 YouTube 原视频时间戳文稿</p>
 <p>Pi 的核心循环每次拿到模型消息后，决定是结束任务，还是执行一个或多个工具调用。模型提出调用，运行时负责实际执行。运行时把结果写回上下文，模型基于结果选择下一步。终端界面负责输入、会话操作和命令，因此同一个循环也能被其他界面复用。</p>
 <div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
  A[&quot;用户请求和会话历史&quot;] --&gt; B[&quot;组装上下文&quot;]
@@ -24,7 +24,15 @@
  C --&gt;|工具调用| D[&quot;运行时执行工具&quot;]
  D --&gt;|结果写回| C
  C --&gt;|最终回复| E[&quot;交给调用方&quot;]
-</pre></div><h2>动手练习</h2>
+</pre></div><h2>原视频讲解</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=gTeujlv8qK0&amp;t=111s">1:51</a> <strong>先组装上下文</strong>。发送第一条消息时，运行时准备系统提示、项目说明和可用工具，再把会话消息与当前请求一起送给模型。这一步决定同一个模型在不同项目里能看到哪些信息。</li>
+<li><a href="https://www.youtube.com/watch?v=gTeujlv8qK0&amp;t=281s">4:41</a> <strong>工具调用如何闭环</strong>。模型可能给最终回答，也可能请求工具。核心层执行调用，把工具结果作为消息放回上下文，然后再次请求模型。直到这一轮不再要求额外工具，才把回复交给界面。</li>
+<li><a href="https://www.youtube.com/watch?v=gTeujlv8qK0&amp;t=860s">14:20</a> <strong>会话为什么容易检查</strong>。作者在编辑器打开会话文件，指出一行就是一条带类型的记录。排查问题时可以沿着用户消息、助手消息和工具结果看前后关系，定位信息在哪一步丢了。</li>
+<li><a href="https://www.youtube.com/watch?v=gTeujlv8qK0&amp;t=1449s">24:09</a> <strong>核心循环与终端分开</strong>。作者回到 CLI 入口，展示参数解析如何进入交互层。终端负责呈现和编排使用体验，核心层提供模型与工具交互能力，因此扩展可以改变 UI 周边行为而少碰核心逻辑。</li>
+<li><a href="https://www.youtube.com/watch?v=gTeujlv8qK0&amp;t=1961s">32:41</a> <strong>压缩和 Skill 是两件事</strong>。压缩保留已经取得的进展等继续任务所需信息；加载 Skill 则给当前请求增加特定操作流程。作者随后在终端演示，交互层会把 Skill 命令改写成模型可读的内容。</li>
+</ul>
+<h2>动手练习</h2>
 <p>画出一次「查订单」的调用轨迹。给同一个工具分别返回正常结果和超时，检查错误是否被写回上下文，下一步由哪一层决定。</p>
 <p><a href="https://www.youtube.com/watch?v=gTeujlv8qK0">原视频</a> · <a href="https://alejandro-ao.com/pi-architecture/">配套资料</a></p>
 </article>

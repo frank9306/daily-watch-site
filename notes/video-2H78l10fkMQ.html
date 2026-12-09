@@ -16,14 +16,21 @@
  <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
 </header>
 <main id="main-content" class="frame" tabindex="-1">
-<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>DuoBench 怎样比较规划和执行模型的搭配</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=2H78l10fkMQ" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-06-15 · 依据 作者图文</p>
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>DuoBench 怎样比较规划和执行模型的搭配</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=2H78l10fkMQ" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-06-15 · 依据 YouTube 原视频时间戳文稿</p>
 <p>实验把编程 Agent 拆成规划器和实现器。一个模型生成实施计划，另一个模型执行，再用共同任务和评价方式比较模型组合。研读时关注如何控制代码库、题目和验收条件，以及换掉一个模型后效果和成本怎么变化。结果应和具体任务一起读。</p>
 <div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
  A[&quot;同一编程任务&quot;] --&gt; B[&quot;模型 A 规划&quot;]
  B --&gt; C[&quot;模型 B 实现&quot;]
  C --&gt; D[&quot;按同一验收条件评价&quot;]
  D --&gt; E[&quot;比较多组模型搭配&quot;]
-</pre></div><h2>动手练习</h2>
+</pre></div><h2>原视频讲解</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=2H78l10fkMQ&amp;t=122s">2:02</a> <strong>把任务拆成规划和实现</strong>。规划阶段先读工单再研究代码库，交付一个方案。实现阶段读取方案并改代码。把两个阶段分开，才可以只替换其中一个模型。</li>
+<li><a href="https://www.youtube.com/watch?v=2H78l10fkMQ&amp;t=361s">6:01</a> <strong>把输入和输出价格拆开比较</strong>。演示同时讨论两种计费。重复读取大上下文和生成大量变更可能对应不同成本结构，不能只拿一个单价判断组合更便宜。</li>
+<li><a href="https://www.youtube.com/watch?v=2H78l10fkMQ&amp;t=510s">8:30</a> <strong>用统一工单约束实验</strong>。观察不同组合处理同一代码任务，再比较最终交付质量与费用。记录用于判定质量的标准，后续添加样本时保持一致。</li>
+<li><a href="https://www.youtube.com/watch?v=2H78l10fkMQ&amp;t=658s">10:58</a> <strong>单次试验能看到什么</strong>。作者说明单次运行只能提供趋势线索。比较规划器与实现器的组合时，建议追加不同任务和重复次数，避免一次偶然成功决定选型。</li>
+</ul>
+<h2>动手练习</h2>
 <p>选一个已有测试的本地小任务。保持实现模型和验收条件固定，只换规划模型，记录测试结果、用时和费用。</p>
 <p><a href="https://www.youtube.com/watch?v=2H78l10fkMQ">原视频</a> · <a href="https://alejandro-ao.com/llm-planner-implementer-benchmark/">配套资料</a></p>
 </article>

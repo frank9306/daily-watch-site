@@ -16,11 +16,18 @@
  <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
 </header>
 <main id="main-content" class="frame" tabindex="-1">
-<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>用三层结构拆解 Tau 编程 Agent</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=5duo9qHw660" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-06-25 · 依据 项目源码和作者项目说明</p>
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>用三层结构拆解 Tau 编程 Agent</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=5duo9qHw660" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-06-25 · 依据 YouTube 原视频时间戳文稿</p>
 <p>Tau 是 Pi 的 Python 移植。可沿着三层理解结构：模型接入负责提供方与流式事件，运行时负责循环、工具执行与会话，上层编程 Agent 负责命令行界面和面向用户的工作流。这样能从具体 UI 中抽出可复用的运行逻辑。</p>
 <div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
  A[&quot;终端编程助手&quot;] --&gt; B[&quot;会话与工具运行时&quot;] --&gt; C[&quot;模型接入&quot;] --&gt; D[&quot;模型服务&quot;]
-</pre></div><h2>动手练习</h2>
+</pre></div><h2>原视频讲解</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=5duo9qHw660&amp;t=148s">2:28</a> <strong>先观察终端里的事件</strong>。作者在终端展开 token 和工具输出，展示不同事件如何呈现。收到跟进消息时，界面把它作为后续输入，消息仍通过同一会话处理。</li>
+<li><a href="https://www.youtube.com/watch?v=5duo9qHw660&amp;t=288s">4:48</a> <strong>Tau AI：统一模型提供方</strong>。底层负责把不同提供方整理为一致的模型调用，并把事件流给上层。界面无需知道每家模型 API 的具体返回形状。</li>
+<li><a href="https://www.youtube.com/watch?v=5duo9qHw660&amp;t=398s">6:38</a> <strong>循环与会话各司其职</strong>。作者把核心循环描述为无状态。保存当前消息、调用记录和交互上下文的是外面的 Agent 或会话层。</li>
+<li><a href="https://www.youtube.com/watch?v=5duo9qHw660&amp;t=595s">9:55</a> <strong>最上层是编程界面</strong>。终端层负责用户交互和工具事件展现，还可提供系统提示等应用配置。作者也提到终端 UI 的复杂度超过预期。</li>
+</ul>
+<h2>动手练习</h2>
 <p>读源码时从终端发送消息的位置出发，分别标出模型事件、工具结果和会话记录经过哪些边界。</p>
 <p><a href="https://www.youtube.com/watch?v=5duo9qHw660">原视频</a> · <a href="https://github.com/huggingface/tau">配套资料</a></p>
 </article>

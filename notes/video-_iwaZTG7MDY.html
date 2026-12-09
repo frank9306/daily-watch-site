@@ -16,11 +16,18 @@
  <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
 </header>
 <main id="main-content" class="frame" tabindex="-1">
-<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>GPT-5.5 价格对比里有哪些口径</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=_iwaZTG7MDY" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-04-23 · 依据 公开视频简介与章节</p>
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>GPT-5.5 价格对比里有哪些口径</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=_iwaZTG7MDY" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-04-23 · 依据 YouTube 原视频时间戳文稿</p>
 <p>这集比较了发布时的编程基准和 API 价格，用 SWE-Bench Pro、Terminal-Bench 以及小型演示帮助读者判断是否适合自己的应用。用它学习怎么拆分价格问题。单价、一次任务的 token 消耗、重试次数与通过率共同影响最终成本。</p>
 <div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
  A[&quot;拆分计费项&quot;] --&gt; B[&quot;运行同一任务&quot;] --&gt; C[&quot;记录用量与成功次数&quot;] --&gt; D[&quot;计算交付成本&quot;]
-</pre></div><h2>动手练习</h2>
+</pre></div><h2>原视频讲解</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=_iwaZTG7MDY&amp;t=93s">1:33</a> <strong>把两个基准的范围分开</strong>。Terminal Bench 和 SWE-bench Pro 都涉及编程，但任务类型不同。看不到某个模型的指标时保留缺口，避免用另一项分数替代。</li>
+<li><a href="https://www.youtube.com/watch?v=_iwaZTG7MDY&amp;t=238s">3:58</a> <strong>观察演示中的可运行界面</strong>。作者展示了地震追踪器之类网页。这样的演示可以检查生成界面的行为与质量，单独不能证明长期开发能力。</li>
+<li><a href="https://www.youtube.com/watch?v=_iwaZTG7MDY&amp;t=318s">5:18</a> <strong>按输入和输出量核算</strong>。视频逐项比较模型的 API 单价。对于自己的任务，要用实际上下文、输出长度和重试次数判断最终成本。</li>
+<li><a href="https://www.youtube.com/watch?v=_iwaZTG7MDY&amp;t=544s">9:04</a> <strong>用一条实际需求做补充</strong>。作者演示让 Codex 做落地页。复现可以选择一个有验收条件的简单页面，再记录每个模型的通过情况和消耗。</li>
+</ul>
+<h2>动手练习</h2>
 <p>假设两个模型的单价不同，用相同的真实任务和通过条件比较它们每次完成任务的平均成本。</p>
 <p>视频定位 0:33 编程基准；5:14 价格；8:36 Codex 演示</p>
 <p><a href="https://www.youtube.com/watch?v=_iwaZTG7MDY">原视频</a></p>

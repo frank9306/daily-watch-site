@@ -16,11 +16,18 @@
  <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
 </header>
 <main id="main-content" class="frame" tabindex="-1">
-<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>Hermes 的 VPS 和模型服务各负责什么</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=InQaYeoMwf0" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-06-03 · 依据 作者图文</p>
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>Hermes 的 VPS 和模型服务各负责什么</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=InQaYeoMwf0" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-06-03 · 依据 YouTube 原视频时间戳文稿</p>
 <p>作者的方案把常驻进程、日志、会话与面板放在一台小型 VPS 上，用托管模型服务执行推理。部署成本可分别估算服务器与推理开销。视频中的价格属于当时的选型案例，两类服务的资源需求也应分别估计。</p>
 <div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
  A[&quot;消息入口&quot;] --&gt; B[&quot;VPS 上的 Hermes&quot;] --&gt; C[&quot;远程模型服务&quot;] --&gt; D[&quot;推理响应&quot;]
-</pre></div><h2>动手练习</h2>
+</pre></div><h2>原视频讲解</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=InQaYeoMwf0&amp;t=94s">1:34</a> <strong>先给 Hermes 一个长期开机的位置</strong>。作者在 VPS 控制台选择并创建实例，随后从自己的电脑通过 SSH 管理。将常驻进程与日常桌面操作区分开。</li>
+<li><a href="https://www.youtube.com/watch?v=InQaYeoMwf0&amp;t=263s">4:23</a> <strong>模型费用和服务器费用分开</strong>。作者用订阅计划支付模型调用，VPS 跑运行时与面板。视频中的预算仅是演示时的配置，不等于当前价格。</li>
+<li><a href="https://www.youtube.com/watch?v=InQaYeoMwf0&amp;t=393s">6:33</a> <strong>远程配置时核对人与密钥的边界</strong>。视频在 SSH 会话里配置 Hermes。模型凭据应填在运行环境需要的位置，操作之前确认连接的是目标实例。</li>
+<li><a href="https://www.youtube.com/watch?v=InQaYeoMwf0&amp;t=568s">9:28</a> <strong>换提供方后再做短任务验证</strong>。作者展示切换到 Hugging Face 提供方的路径。改完后先发一个无外部写入的短请求，验证模型、面板和连接状态。</li>
+</ul>
+<h2>动手练习</h2>
 <p>估算自己的任务每天调用模型几次，同时列出服务器需要保留的会话、作业和日志。</p>
 <p><a href="https://www.youtube.com/watch?v=InQaYeoMwf0">原视频</a> · <a href="https://alejandro-ao.com/hermes-agent-15-dollar-vps/">配套资料</a></p>
 </article>

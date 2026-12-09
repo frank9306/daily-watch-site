@@ -16,11 +16,18 @@
  <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
 </header>
 <main id="main-content" class="frame" tabindex="-1">
-<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>Pi 入门：从终端会话到可扩展工作流</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=N30XGyPrr6I" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-05-06 · 依据 作者图文</p>
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>Pi 入门：从终端会话到可扩展工作流</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=N30XGyPrr6I" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-05-06 · 依据 YouTube 原视频时间戳文稿</p>
 <p>视频从安装和第一次交互开始，再展示 Pi 如何读文件、做编辑并通过扩展和 Skills 改造工作流。建立直觉时，依次观察请求、模型发出的工具调用、文件变更以及最终答案，区分四者在一次交互中的位置。</p>
 <div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
  A[&quot;终端输入&quot;] --&gt; B[&quot;模型请求工具&quot;] --&gt; C[&quot;运行时执行&quot;] --&gt; D[&quot;读回结果&quot;]
-</pre></div><h2>动手练习</h2>
+</pre></div><h2>原视频讲解</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=N30XGyPrr6I&amp;t=249s">4:09</a> <strong>先区分可用模型和本会话范围</strong>。作者展示模型选择里的全量与已限定范围。这样常用模型可以快速切换，仍可临时查看其他可用项。</li>
+<li><a href="https://www.youtube.com/watch?v=N30XGyPrr6I&amp;t=381s">6:21</a> <strong>让同一种任务复用自定义提示</strong>。演示新增代码审查提示词并重新加载配置；用一个确定输入再执行，确认触发的是新提示。</li>
+<li><a href="https://www.youtube.com/watch?v=N30XGyPrr6I&amp;t=764s">12:44</a> <strong>主题和命令修改后要加载</strong>。作者改主题后打开设置核对结果。同样做扩展时，应确认是重新加载了实际生效的配置，而不只是看到文件写入。</li>
+<li><a href="https://www.youtube.com/watch?v=N30XGyPrr6I&amp;t=1366s">22:46</a> <strong>给会话命名以便恢复</strong>。作者在后半演示命名和恢复会话。选一轮工具调用较多的任务，退出再恢复，比较先前消息和工具结果能否读回。</li>
+</ul>
+<h2>动手练习</h2>
 <p>在临时工作目录里选一个短小文本，要求 Agent 修改一处，然后独立阅读差异和工具结果。</p>
 <p><a href="https://www.youtube.com/watch?v=N30XGyPrr6I">原视频</a> · <a href="https://alejandro-ao.com/pi-agent-overview/">配套资料</a></p>
 </article>

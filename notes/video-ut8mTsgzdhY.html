@@ -16,11 +16,18 @@
  <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
 </header>
 <main id="main-content" class="frame" tabindex="-1">
-<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>Hermes 常驻助手的部署过程</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=ut8mTsgzdhY" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-05-27 · 依据 作者图文</p>
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>Hermes 常驻助手的部署过程</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=ut8mTsgzdhY" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-05-27 · 依据 YouTube 原视频时间戳文稿</p>
 <p>长版教程依次介绍服务器、模型提供方、消息接入、持久会话和定时任务。验证应从单个组件开始：先确认 Agent 能使用模型，再验证消息能找到正确会话，最后检查进程重启之后定时任务和历史记录是否可用。</p>
 <div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
  A[&quot;常驻进程启动&quot;] --&gt; B[&quot;验证模型调用&quot;] --&gt; C[&quot;验证消息与会话&quot;] --&gt; D[&quot;验证重启与定时任务&quot;]
-</pre></div><h2>动手练习</h2>
+</pre></div><h2>原视频讲解</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=ut8mTsgzdhY&amp;t=585s">9:45</a> <strong>登录目标机器再运行安装步骤</strong>。作者先创建 VPS 并通过 SSH 验证连接，再用助手参与安装。照做时可以先记录系统版本和当前用户，减少在错误环境执行的概率。</li>
+<li><a href="https://www.youtube.com/watch?v=ut8mTsgzdhY&amp;t=912s">15:12</a> <strong>安装在独立用户的目录下</strong>。演示创建 Agent 用户并用其 home 下的目录承载 Hermes。能分别追踪程序配置、日志和用户权限。</li>
+<li><a href="https://www.youtube.com/watch?v=ut8mTsgzdhY&amp;t=1552s">25:52</a> <strong>先通模型，再联消息网关</strong>。作者先查看 Agent 能不能工作，之后才处理网关和 Telegram。这样若消息收不到，可先区分模型错误与消息接入错误。</li>
+<li><a href="https://www.youtube.com/watch?v=ut8mTsgzdhY&amp;t=2044s">34:04</a> <strong>定时任务需要单独验收</strong>。作者创建定时任务后用管理界面确认未来运行时间，并展示手动触发和暂停。可以先手动触发一次，再观察输出。</li>
+</ul>
+<h2>动手练习</h2>
 <p>写一张四行的部署验收表，每一行写明操作以后应该看到的结果。</p>
 <p><a href="https://www.youtube.com/watch?v=ut8mTsgzdhY">原视频</a> · <a href="https://alejandro-ao.com/hermes-agent-vps/">配套资料</a></p>
 </article>

@@ -16,14 +16,21 @@
  <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
 </header>
 <main id="main-content" class="frame" tabindex="-1">
-<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>怎样把重复的工程流程写成 Agent Skill</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=rcRS8-7OgBo" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-02-15 · 依据 作者图文</p>
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>怎样把重复的工程流程写成 Agent Skill</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=rcRS8-7OgBo" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-02-15 · 依据 YouTube 原视频时间戳文稿</p>
 <p>教程展示了安装和创建 Skill 的过程。可复用的流程放进 SKILL.md，触发说明帮助 Agent 判断何时使用，详细资料和脚本按实际任务需要读取或运行。演示使用 Claude Code 和 skills.sh，学习重点是怎么把个人重复执行的流程写成可以检查的步骤。</p>
 <div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
  A[&quot;用户任务&quot;] --&gt; B[&quot;判断是否匹配 Skill&quot;]
  B --&gt; C[&quot;读取 SKILL.md&quot;]
  C --&gt; D[&quot;按需读参考资料或运行脚本&quot;]
  D --&gt; E[&quot;检查产出&quot;]
-</pre></div><h2>动手练习</h2>
+</pre></div><h2>原视频讲解</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=rcRS8-7OgBo&amp;t=79s">1:19</a> <strong>Skill 把专业工作流程写成指令</strong>。作者展示 Markdown 结构。描述要写清触发条件，正文解释如何执行，引用资料可等到任务需要时再取用。</li>
+<li><a href="https://www.youtube.com/watch?v=rcRS8-7OgBo&amp;t=241s">4:01</a> <strong>比较相同题目的加载前后结果</strong>。演示开了两个会话，给相近目标，比较有无前端 Skill 时的产出。核对差异时最好记录共同的输入和视觉验收点。</li>
+<li><a href="https://www.youtube.com/watch?v=rcRS8-7OgBo&amp;t=649s">10:49</a> <strong>先建立项目内的 Skill 骨架</strong>。作者在项目目录初始化视频编辑 Skill。随后将过程补到对应目录，便于和项目配置一起版本管理。</li>
+<li><a href="https://www.youtube.com/watch?v=rcRS8-7OgBo&amp;t=814s">13:34</a> <strong>检查确实已发现要用的 Skill</strong>。作者用列表核对 Skill Creator 是否可用，再让它帮助整理工作流。写完应各跑一条应该触发与不应触发的提示。</li>
+</ul>
+<h2>动手练习</h2>
 <p>挑一个重复执行的工程动作，写明它的触发场景、输入和验收条件。分别用一条应该触发和一条不该触发的请求试跑。</p>
 <p><a href="https://www.youtube.com/watch?v=rcRS8-7OgBo">原视频</a> · <a href="https://alejandro-ao.com/agent-skills/">配套资料</a></p>
 </article>

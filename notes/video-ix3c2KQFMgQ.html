@@ -16,7 +16,7 @@
  <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
 </header>
 <main id="main-content" class="frame" tabindex="-1">
-<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>在 n8n 里把检索做成 Agent 工具</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=ix3c2KQFMgQ" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-05-22 · 依据 作者图文</p>
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>在 n8n 里把检索做成 Agent 工具</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=ix3c2KQFMgQ" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-05-22 · 依据 YouTube 原视频时间戳文稿</p>
 <p>教程把文档导入、生成嵌入和向量检索串成工作流，再把检索能力交给 Agent 调用。学习时可以把入库和提问拆开看。入库处理文档及其向量，提问处理何时查库、命中了什么、如何根据证据生成回答。</p>
 <div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
  A[&quot;源文档&quot;] --&gt; B[&quot;处理文档和生成嵌入&quot;]
@@ -26,7 +26,15 @@
  F &lt;--&gt; C
  F --&gt; E
  E --&gt; G[&quot;基于证据的回答&quot;]
-</pre></div><h2>动手练习</h2>
+</pre></div><h2>原视频讲解</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=ix3c2KQFMgQ&amp;t=94s">1:34</a> <strong>先认识 n8n 的工作流</strong>。作者从节点和工作区入手，说明 Agent 和工具可以是流程中的组件。先画出触发、处理和输出，再把检索挂到需要的那一段。</li>
+<li><a href="https://www.youtube.com/watch?v=ix3c2KQFMgQ&amp;t=483s">8:03</a> <strong>回顾从传统 RAG 到 Agent 检索</strong>。向量检索仍负责返回相关文段。变化在于 Agent 可以按任务选择查询方式，以及是否继续调工具。</li>
+<li><a href="https://www.youtube.com/watch?v=ix3c2KQFMgQ&amp;t=777s">12:57</a> <strong>理解同一向量空间的用途</strong>。视频用图像和文本距离解释多模态检索。工程上还要保留原文件标识，便于命中向量后找回具体材料。</li>
+<li><a href="https://www.youtube.com/watch?v=ix3c2KQFMgQ&amp;t=1941s">32:21</a> <strong>把导入节点当作独立环节</strong>。示例可以替换成 Google Drive 一类文件入口。变更文件触发方式时，尽量沿用下游分块、嵌入和入库逻辑。</li>
+<li><a href="https://www.youtube.com/watch?v=ix3c2KQFMgQ&amp;t=2857s">47:37</a> <strong>最后用访问入口核对链路</strong>。工作流在服务器跑通后才能通过相应入口请求。测试时应各用一个有依据与无依据的问题，检查返回文段和答案是否一致。</li>
+</ul>
+<h2>动手练习</h2>
 <p>用一个知识库中的已知问题和一个没有材料支持的问题检验两条分支。记录相关片段是否被召回，以及回答能否明确暴露证据缺口。</p>
 <p><a href="https://www.youtube.com/watch?v=ix3c2KQFMgQ">原视频</a> · <a href="https://alejandro-ao.com/agentic-rag-n8n/">配套资料</a></p>
 </article>

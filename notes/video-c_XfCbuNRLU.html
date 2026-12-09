@@ -16,11 +16,18 @@
  <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
 </header>
 <main id="main-content" class="frame" tabindex="-1">
-<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>Kimi K3 编程对比里该记录哪些指标</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=c_XfCbuNRLU" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-07-20 · 依据 作者公开说明与频道订阅</p>
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>Kimi K3 编程对比里该记录哪些指标</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=c_XfCbuNRLU" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-07-20 · 依据 YouTube 原视频时间戳文稿</p>
 <p>作者把 Kimi K3 与几个闭源模型放在一个真实 GitHub 工单里比较，除了效果，还记录消耗、时间和费用。复现实验时需要保留任务、提示词和验收条件，并明确所使用的模型及代理运行时。排行榜与单个仓库中的实测可以互相补充。</p>
 <div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
  A[&quot;固定工程任务&quot;] --&gt; B[&quot;分别运行模型&quot;] --&gt; C[&quot;记录改动和验收&quot;] --&gt; D[&quot;汇总时间与成本&quot;]
-</pre></div><h2>动手练习</h2>
+</pre></div><h2>原视频讲解</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=c_XfCbuNRLU&amp;t=159s">2:39</a> <strong>先核对输入模式</strong>。视频说明这一代模型能接收文本、图片和视频等输入。选型前结合任务需要验证，而不是只比编码榜单。</li>
+<li><a href="https://www.youtube.com/watch?v=c_XfCbuNRLU&amp;t=267s">4:27</a> <strong>区分公共对比与任务基准</strong>。作者查看公共投票或任务评分，并同时看面向实际应用的评测。每项基准的样本和排名只能说明自身范围。</li>
+<li><a href="https://www.youtube.com/watch?v=c_XfCbuNRLU&amp;t=595s">9:55</a> <strong>用本地任务验证公共成绩</strong>。从公共评测转向一条作者自己选的工程任务。结果同时看质量、完成耗时和 token 消耗，避免仅根据某一列排名。</li>
+<li><a href="https://www.youtube.com/watch?v=c_XfCbuNRLU&amp;t=1051s">17:31</a> <strong>部署入口也会改变约束</strong>。视频提醒同一模型通过 API 和订阅工具使用时，上下文能力可能不一致。复现报告里应写清实际运行入口。</li>
+</ul>
+<h2>动手练习</h2>
 <p>把通过测试、人工检查的缺陷数、回合耗时和 token 开销放入一张表，观察它们是否给出同样的排序。</p>
 <p><a href="https://www.youtube.com/watch?v=c_XfCbuNRLU">原视频</a> · <a href="https://www.linkedin.com/in/alejandro-ao">配套资料</a></p>
 </article>

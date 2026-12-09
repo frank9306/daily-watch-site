@@ -16,7 +16,7 @@
  <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
 </header>
 <main id="main-content" class="frame" tabindex="-1">
-<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>Hermes 怎样把会话和长期记忆接进 Agent</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=n32qq7Kwzh0" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Hugging Face">Hugging Face <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-06 · 依据 作者图文</p>
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>Hermes 怎样把会话和长期记忆接进 Agent</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=n32qq7Kwzh0" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Hugging Face">Hugging Face <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-06 · 依据 YouTube 原视频时间戳文稿</p>
 <p>Hermes 的消息网关接收来自聊天平台的输入并找到相应会话。构造上下文时会组合近期消息、工具描述、技能描述和记忆。近期历史可从会话存储取得，用户偏好和可复用信息也可以保存在持久层；两者在生命周期和读取目的上不同。长对话压缩与定时任务由运行时处理。</p>
 <div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
  A[&quot;聊天平台&quot;] --&gt; B[&quot;消息网关&quot;]
@@ -24,7 +24,15 @@
  D[&quot;会话历史&quot;] --&gt; C
  E[&quot;长期记忆&quot;] --&gt; C
  C --&gt; F[&quot;Agent 循环&quot;]
-</pre></div><h2>动手练习</h2>
+</pre></div><h2>原视频讲解</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=n32qq7Kwzh0&amp;t=230s">3:50</a> <strong>看一轮请求的入口</strong>。消息进入 Hermes 后，由 Agent 循环组织上下文并调用模型，外部服务、工具及 Skill 在这条路径上通过运行时衔接。区分谁负责接收消息，谁负责执行任务。</li>
+<li><a href="https://www.youtube.com/watch?v=n32qq7Kwzh0&amp;t=597s">9:57</a> <strong>拆开几类持久配置</strong>。作者专门比较用户描述和较稳定的角色设定。用户偏好可以由系统在交互中写回，约束 Agent 自身行为的设定则有独立位置，两者不应混写。</li>
+<li><a href="https://www.youtube.com/watch?v=n32qq7Kwzh0&amp;t=913s">15:13</a> <strong>上下文压缩的触发</strong>。用模型上下文窗口的比例触发压缩。较小的窗口可以考虑在更早位置压缩，给后续工具返回和最终回答预留空间。</li>
+<li><a href="https://www.youtube.com/watch?v=n32qq7Kwzh0&amp;t=1530s">25:30</a> <strong>检索旧会话与读当前上下文</strong>。完整会话仍能从历史存储读回，只是单轮送进模型的上下文有限。旧会话搜索可用来找原始互动，长期记忆可用于更短的持久偏好。</li>
+<li><a href="https://www.youtube.com/watch?v=n32qq7Kwzh0&amp;t=2276s">37:56</a> <strong>看定时任务的运行结果</strong>。定时任务有独立的输出目录，按作业 ID 留存结果。验证常驻任务时可以回看输出，而不用仅凭聊天里是否收到了消息判断。</li>
+</ul>
+<h2>动手练习</h2>
 <p>列出三条实际信息，例如当前工单编号、用户长期偏好和工具超时。分别决定保存在哪里，下一次开新会话时哪些信息应该重新取回。</p>
 <p><a href="https://www.youtube.com/watch?v=n32qq7Kwzh0">原视频</a> · <a href="https://alejandro-ao.com/hermes-agent-architecture/">配套资料</a></p>
 </article>

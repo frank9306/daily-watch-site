@@ -16,11 +16,18 @@
  <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
 </header>
 <main id="main-content" class="frame" tabindex="-1">
-<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>用 Hugging Face Skill 组织一次模型微调</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=HGPTUc7tEq4" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-03-10 · 依据 作者视频与公开 Skill 仓库</p>
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>用 Hugging Face Skill 组织一次模型微调</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=HGPTUc7tEq4" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-03-10 · 依据 YouTube 原视频时间戳文稿</p>
 <p>教程用 Hugging Face 模型训练 Skill 在编码助手内组织微调。学习时先明确训练任务、数据格式和基础模型，再把训练、评估及产物保存作为独立阶段检查。训练服务负责执行，编码助手可以协助生成配置、提交任务和解释结果。</p>
 <div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
  A[&quot;确认数据与模型&quot;] --&gt; B[&quot;生成训练配置&quot;] --&gt; C[&quot;运行训练任务&quot;] --&gt; D[&quot;评估并记录产物&quot;]
-</pre></div><h2>动手练习</h2>
+</pre></div><h2>原视频讲解</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=HGPTUc7tEq4&amp;t=189s">3:09</a> <strong>用任务对应的数据训练</strong>。作者把真实用户消息与预期响应整理为面向特定应用的文本样本。选模型前先说明希望改善什么行为。</li>
+<li><a href="https://www.youtube.com/watch?v=HGPTUc7tEq4&amp;t=307s">5:07</a> <strong>跑未训练的对照结果</strong>。先用基础模型跑相同输入，再挑出常见意图并构造训练样本。否则很难区分改进来自微调还是提示词变化。</li>
+<li><a href="https://www.youtube.com/watch?v=HGPTUc7tEq4&amp;t=663s">11:03</a> <strong>让训练 Skill 生成并提交任务</strong>。演示安装 Skill，交给 Agent 组织训练配置。运行后还应核对数据格式、基础模型和实际提交的训练任务。</li>
+<li><a href="https://www.youtube.com/watch?v=HGPTUc7tEq4&amp;t=991s">16:31</a> <strong>回到训练日志和同一组输入</strong>。用作业监控查看运行，再拿微调模型与之前基线对比。视频也展示输出中出现奇怪循环的情况，说明仍需保留反例并继续验收。</li>
+</ul>
+<h2>动手练习</h2>
 <p>先挑选公开小样本并写一张最小训练卡，列出数据许可、模型版本和评估标准，再决定是否运行任务。</p>
 <p><a href="https://www.youtube.com/watch?v=HGPTUc7tEq4">原视频</a> · <a href="https://github.com/huggingface/skills">配套资料</a></p>
 </article>
