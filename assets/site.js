@@ -41,7 +41,8 @@ function initializeLibrary(input) {
       row.hidden = !(matchesType && matchesText);
       if (!row.hidden) visible++;
     }
-    result.textContent = visible ? visible + " 篇内容" : "没有匹配的内容";
+    result.textContent = visible ? visible + " 篇内容" :
+      query || active === "search" ? "没有匹配的内容" : "暂未收录" + captions[active];
   }
 
   function navigate() {
