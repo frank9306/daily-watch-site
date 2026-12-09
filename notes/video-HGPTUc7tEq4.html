@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用 Hugging Face Skill 组织一次模型微调 · 每日关注</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="shell topbar">
+<a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">日</span>每日关注</a>
+<nav aria-label="主导航"><a href="../index.html#daily">日刊</a><a href="../index.html#notes">学习笔记</a><a href="../index.html#sources">订阅来源</a></nav>
+</div></header>
+<main id="main" class="shell"><article class="reader"><a class="back" href="../index.html#notes">返回目录</a><h1>用 Hugging Face Skill 组织一次模型微调</h1><p>来源日期 2026-03-10 · 依据 作者视频与公开 Skill 仓库</p>
+<p>教程用 Hugging Face 模型训练 Skill 在编码助手内组织微调。学习时先明确训练任务、数据格式和基础模型，再把训练、评估及产物保存作为独立阶段检查。训练服务负责执行，编码助手可以协助生成配置、提交任务和解释结果。</p>
+<div class="diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
+ A[&quot;确认数据与模型&quot;] --&gt; B[&quot;生成训练配置&quot;] --&gt; C[&quot;运行训练任务&quot;] --&gt; D[&quot;评估并记录产物&quot;]
+</pre></div><h2>动手练习</h2>
+<p>先挑选公开小样本并写一张最小训练卡，列出数据许可、模型版本和评估标准，再决定是否运行任务。</p>
+<p><a href="https://www.youtube.com/watch?v=HGPTUc7tEq4">原视频</a> · <a href="https://github.com/huggingface/skills">配套资料</a></p>
+</article></main>
+</body>
+</html>

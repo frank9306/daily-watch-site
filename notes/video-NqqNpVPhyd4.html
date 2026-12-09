@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用同一个向量空间查文本和媒体 · 每日关注</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="shell topbar">
+<a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">日</span>每日关注</a>
+<nav aria-label="主导航"><a href="../index.html#daily">日刊</a><a href="../index.html#notes">学习笔记</a><a href="../index.html#sources">订阅来源</a></nav>
+</div></header>
+<main id="main" class="shell"><article class="reader"><a class="back" href="../index.html#notes">返回目录</a><h1>用同一个向量空间查文本和媒体</h1><p>来源日期 2026-03-11 · 依据 公开视频简介与章节</p>
+<p>演示用 Gemini Embedding 2 和 ChromaDB 将混合媒体放入同一个向量空间，再用语义查询验证召回。实践的重点是每种媒体在输入时怎样标识来源，查询命中后如何把图片或其他原材料找回来。评估时应分别看各媒体类型的表现。</p>
+<div class="diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
+ A[&quot;准备文本和图片&quot;] --&gt; B[&quot;生成嵌入&quot;] --&gt; C[&quot;写入向量库&quot;] --&gt; D[&quot;查询并检查命中&quot;]
+</pre></div><h2>动手练习</h2>
+<p>给三张示意图和三段文字建立测试库。用文字查询一张图，并记录预期图片是否出现在前几个结果。</p>
+<p>视频定位 0:32 能力与限制；3:54 ChromaDB 演示</p>
+<p><a href="https://www.youtube.com/watch?v=NqqNpVPhyd4">原视频</a></p>
+</article></main>
+</body>
+</html>

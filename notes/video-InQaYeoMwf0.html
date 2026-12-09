@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermes 的 VPS 和模型服务各负责什么 · 每日关注</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="header">
+<div class="shell topbar">
+<a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">日</span>每日关注</a>
+<nav aria-label="主导航"><a href="../index.html#daily">日刊</a><a href="../index.html#notes">学习笔记</a><a href="../index.html#sources">订阅来源</a></nav>
+</div></header>
+<main id="main" class="shell"><article class="reader"><a class="back" href="../index.html#notes">返回目录</a><h1>Hermes 的 VPS 和模型服务各负责什么</h1><p>来源日期 2026-06-03 · 依据 作者图文</p>
+<p>作者的方案把常驻进程、日志、会话与面板放在一台小型 VPS 上，用托管模型服务执行推理。部署成本可分别估算服务器与推理开销。视频中的价格属于当时的选型案例，两类服务的资源需求也应分别估计。</p>
+<div class="diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
+ A[&quot;消息入口&quot;] --&gt; B[&quot;VPS 上的 Hermes&quot;] --&gt; C[&quot;远程模型服务&quot;] --&gt; D[&quot;推理响应&quot;]
+</pre></div><h2>动手练习</h2>
+<p>估算自己的任务每天调用模型几次，同时列出服务器需要保留的会话、作业和日志。</p>
+<p><a href="https://www.youtube.com/watch?v=InQaYeoMwf0">原视频</a> · <a href="https://alejandro-ao.com/hermes-agent-15-dollar-vps/">配套资料</a></p>
+</article></main>
+</body>
+</html>
