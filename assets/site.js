@@ -1,27 +1,84 @@
-const search = document.querySelector("#search");
-if (search) {
-  const result = document.querySelector("#result");
-  const notes = [...document.querySelectorAll("[data-note]")];
-  search.closest(".search").hidden = false;
-  const saved = history.state?.query;
-  if (saved) search.value = saved;
+
+const dayFormat = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" });
+
+function updateEdition() {
+  const today = dayFormat.format(new Date());
+  const [year, month, day] = today.split("-");
+  const date = document.querySelector("[data-today]");
+  date.dateTime = today;
+  date.textContent = year + " 年 " + Number(month) + " 月 " + Number(day) + " 日";
+
+  const edition = document.querySelector("[data-edition-date]");
+  if (!edition) return;
+  const isToday = edition.dataset.editionDate === today;
+  const entryCount = isToday ? Number(edition.dataset.entryCount) : 0;
+  const hasContent = entryCount > 0;
+  edition.hidden = !isToday || !hasContent;
+  document.querySelector("#empty-edition").hidden = isToday && hasContent;
+  document.querySelector("#edition-count").textContent = "收录 " + entryCount + " 篇";
+}
+updateEdition();
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") updateEdition();
+});
+
+function initializeLibrary(input) {
+  const panels = [...document.querySelectorAll("[data-panel]")];
+  const nav = [...document.querySelectorAll("nav a")];
+  const entries = [...document.querySelectorAll("[data-kind]")];
+  const result = document.querySelector("#list-count");
+  const captions = { news: "新闻", blog: "Blog", tutorial: "教程", search: "搜索内容" };
+  const aliases = { daily: "archive", notes: "search" };
+  let active = "home";
+  let topOnHome = 0;
 
   function filter() {
-    const query = search.value.trim().toLocaleLowerCase();
-    let matches = 0;
-    for (const note of notes) {
-      const title = note.querySelector("a > span").textContent.toLocaleLowerCase();
-      note.hidden = !title.includes(query);
-      if (!note.hidden) matches += 1;
+    const query = input.value.trim().toLocaleLowerCase();
+    let visible = 0;
+    for (const row of entries) {
+      const matchesType = active === "search" || row.dataset.kind === active;
+      const matchesText = [row.dataset.title, row.dataset.publisher].some(value => value.toLocaleLowerCase().includes(query));
+      row.hidden = !(matchesType && matchesText);
+      if (!row.hidden) visible++;
     }
-    result.textContent = matches ? `${matches} 篇笔记` : "未找到匹配的笔记";
+    result.textContent = visible ? visible + " 篇内容" : "没有匹配的内容";
   }
-  search.addEventListener("input", () => {
-    history.replaceState({ query: search.value }, "");
-    filter();
-  });
-  filter();
+
+  function navigate() {
+    const prior = active;
+    let route = location.hash.slice(1) || "home";
+    if (route === "main-content") return;
+    if (Object.hasOwn(aliases, route)) route = aliases[route];
+    const target = document.getElementById(route);
+    if (prior === "home" && target?.id !== "home") topOnHome = window.scrollY;
+    const listing = Object.hasOwn(captions, route);
+    const panel = listing ? document.getElementById("library") : target?.matches("[data-panel]") ? target : document.getElementById("home");
+    active = listing ? route : panel.id;
+    for (const item of panels) item.hidden = item !== panel;
+    for (const link of nav) {
+      if (link.getAttribute("href") === "#" + active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    if (listing) {
+      panel.querySelector("h1").textContent = captions[active];
+      if (prior !== active && Object.hasOwn(captions, prior)) input.value = "";
+      filter();
+    }
+    const heading = panel.querySelector("h1");
+    document.title = heading.textContent + " · 每日关注";
+    if (prior !== active) {
+      if (active === "search") input.focus({ preventScroll: true });
+      else heading.focus({ preventScroll: true });
+      window.scrollTo(0, active === "home" ? topOnHome : 0);
+    }
+  }
+
+  addEventListener("hashchange", navigate);
+  input.addEventListener("input", filter);
+  navigate();
 }
+const input = document.querySelector("#query");
+if (input) initializeLibrary(input);
 
 const diagrams = [...document.querySelectorAll(".mermaid")];
 if (diagrams.length) {
@@ -32,15 +89,12 @@ if (diagrams.length) {
       securityLevel: "strict",
       theme: "base",
       themeVariables: {
-        background: "#eef7f2",
-        primaryColor: "#fffef9",
-        primaryTextColor: "#141e1b",
-        primaryBorderColor: "#1a6840",
-        lineColor: "#314a43",
+        background: "#f1f0ed", primaryColor: "#fffef9", primaryTextColor: "#141e1b",
+        primaryBorderColor: "#862617", lineColor: "#314a43",
       },
     });
     await mermaid.run({ nodes: diagrams });
   } catch {
-    // The original diagram text stays readable when its renderer is unavailable.
+    // Keep the diagram description available when the renderer cannot load.
   }
 }

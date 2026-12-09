@@ -8,20 +8,22 @@
 <script type="module" src="../assets/site.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">跳到正文</a>
-<header class="header">
-<div class="shell topbar">
-<a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">日</span>每日关注</a>
-<nav aria-label="主导航"><a href="../index.html#daily">日刊</a><a href="../index.html#notes">学习笔记</a><a href="../index.html#sources">订阅来源</a></nav>
-</div></header>
-<main id="main" class="shell"><article class="reader"><a class="back" href="../index.html#notes">返回目录</a><h1>MiniMax M2.7 和 GPT-5.4 的三类编程实测</h1><p>来源日期 2026-04-14 · 依据 公开视频简介与章节</p>
+<a class="skip" href="#main-content">跳到正文</a>
+<header>
+ <div class="utility-bar"><div class="frame utility"><time data-today></time>
+ <a class="search-link" href="../index.html#search"><span class="glass" aria-hidden="true"></span>搜索内容</a></div></div>
+ <div class="frame"><div class="masthead"><a class="brand" href="../index.html" aria-label="每日关注首页">每日关注</a></div></div>
+ <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
+</header>
+<main id="main-content" class="frame" tabindex="-1">
+<article class="reader"><a class="back" href="../index.html#blog">返回目录</a><p class="eyebrow">Blog</p><h1>MiniMax M2.7 和 GPT-5.4 的三类编程实测</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=4FMsvck7jks" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-04-14 · 依据 公开视频简介与章节</p>
 <p>作者选了三个行为差异明显的任务：重做网页、实现浏览器物理模拟、将 Laravel 项目迁移到 Next.js。练习重点是针对每类任务写不同的验收标准。网页适合看交互与视觉，模拟要核对计算逻辑，迁移则要核对既有路由、数据契约和回归。</p>
-<div class="diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
+<div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
  A[&quot;准备三个任务&quot;] --&gt; B[&quot;给模型相同输入&quot;] --&gt; C[&quot;各用对应标准验收&quot;] --&gt; D[&quot;记录结果与成本&quot;]
 </pre></div><h2>动手练习</h2>
 <p>从这三类里任选一项。写两条可以证实的验收条件，交给两个模型执行，然后按同一标准复核。</p>
 <p>视频定位 4:45 网页；7:00 模拟；9:15 迁移</p>
 <p><a href="https://www.youtube.com/watch?v=4FMsvck7jks">原视频</a></p>
-</article></main>
-</body>
-</html>
+</article>
+</main>
+</body></html>

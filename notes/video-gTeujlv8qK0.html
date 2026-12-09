@@ -8,15 +8,17 @@
 <script type="module" src="../assets/site.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">跳到正文</a>
-<header class="header">
-<div class="shell topbar">
-<a href="../index.html" class="brand"><span class="brand-mark" aria-hidden="true">日</span>每日关注</a>
-<nav aria-label="主导航"><a href="../index.html#daily">日刊</a><a href="../index.html#notes">学习笔记</a><a href="../index.html#sources">订阅来源</a></nav>
-</div></header>
-<main id="main" class="shell"><article class="reader"><a class="back" href="../index.html#notes">返回目录</a><h1>Pi 如何运行一次编程任务</h1><p>来源日期 2026-06-05 · 依据 作者图文</p>
+<a class="skip" href="#main-content">跳到正文</a>
+<header>
+ <div class="utility-bar"><div class="frame utility"><time data-today></time>
+ <a class="search-link" href="../index.html#search"><span class="glass" aria-hidden="true"></span>搜索内容</a></div></div>
+ <div class="frame"><div class="masthead"><a class="brand" href="../index.html" aria-label="每日关注首页">每日关注</a></div></div>
+ <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
+</header>
+<main id="main-content" class="frame" tabindex="-1">
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>Pi 如何运行一次编程任务</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=gTeujlv8qK0" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：Alejandro AO">Alejandro AO <span aria-hidden="true">↗</span></a></div><p>来源日期 2026-06-05 · 依据 作者图文</p>
 <p>Pi 的核心循环每次拿到模型消息后，决定是结束任务，还是执行一个或多个工具调用。模型提出调用，运行时负责实际执行。运行时把结果写回上下文，模型基于结果选择下一步。终端界面负责输入、会话操作和命令，因此同一个循环也能被其他界面复用。</p>
-<div class="diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
+<div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
  A[&quot;用户请求和会话历史&quot;] --&gt; B[&quot;组装上下文&quot;]
  B --&gt; C{&quot;请求模型&quot;}
  C --&gt;|工具调用| D[&quot;运行时执行工具&quot;]
@@ -25,6 +27,6 @@
 </pre></div><h2>动手练习</h2>
 <p>画出一次「查订单」的调用轨迹。给同一个工具分别返回正常结果和超时，检查错误是否被写回上下文，下一步由哪一层决定。</p>
 <p><a href="https://www.youtube.com/watch?v=gTeujlv8qK0">原视频</a> · <a href="https://alejandro-ao.com/pi-architecture/">配套资料</a></p>
-</article></main>
-</body>
-</html>
+</article>
+</main>
+</body></html>
