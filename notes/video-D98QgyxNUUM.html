@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>为什么保存提示词还要保存源代码 · 每日关注</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">跳到正文</a>
+<header>
+ <div class="utility-bar"><div class="frame utility"><time data-today></time>
+ <a class="search-link" href="../index.html#search"><span class="glass" aria-hidden="true"></span>搜索内容</a></div></div>
+ <div class="frame"><div class="masthead"><a class="brand" href="../index.html" aria-label="每日关注首页">每日关注</a></div></div>
+ <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
+</header>
+<main id="main-content" class="frame" tabindex="-1">
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>为什么保存提示词还要保存源代码</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=D98QgyxNUUM" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：ArjanCodes">ArjanCodes <span aria-hidden="true">↗</span></a></div><p>北京时间 2026-12-15 · 依据 ArjanCodes 原视频时间戳文稿</p>
+<p>同一段请求交给不同版本的模型，得到的实现可能不同。Arjan 建议把生成的代码也纳入版本管理，这样团队能复查实际交付了什么。</p>
+<div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
+ A[&quot;同一条提示&quot;] --&gt; B[&quot;生成结果可能改变&quot;]
+ B --&gt; C[&quot;留存代码并测试&quot;]
+</pre></div><h2>原视频讲解</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=D98QgyxNUUM&amp;t=9s">0:09</a> 模型版本和采样参数都会影响结果，重放请求不能保证重现上次实现。</li>
+<li><a href="https://www.youtube.com/watch?v=D98QgyxNUUM&amp;t=23s">0:23</a> 保存这次交付的代码，才能逐行比较版本、执行测试和分析行为。</li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=D98QgyxNUUM">原视频</a></p>
+</article>
+</main>
+</body></html>
