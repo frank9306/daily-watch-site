@@ -27,7 +27,8 @@ function initializeLibrary(input) {
   const nav = [...document.querySelectorAll("nav a")];
   const entries = [...document.querySelectorAll("[data-kind]")];
   const result = document.querySelector("#list-count");
-  const captions = { news: "新闻", blog: "Blog", tutorial: "教程", search: "搜索内容" };
+  const captions = { news: "新闻", blog: "Blog", tutorial: "教程", favorites: "收藏", search: "搜索内容" };
+  const units = { favorites: " 条收藏" };
   const aliases = { daily: "archive", notes: "search" };
   let active = "home";
   let topOnHome = 0;
@@ -41,8 +42,19 @@ function initializeLibrary(input) {
       row.hidden = !(matchesType && matchesText);
       if (!row.hidden) visible++;
     }
-    result.textContent = visible ? visible + " 篇内容" :
-      query || active === "search" ? "没有匹配的内容" : "暂未收录" + captions[active];
+    if (visible) {
+      result.textContent = visible + (units[active] ?? " 篇内容");
+      return;
+    }
+    if (query || active === "search") {
+      result.textContent = "没有匹配的内容";
+      return;
+    }
+    if (active === "favorites") {
+      result.textContent = "暂无收藏";
+      return;
+    }
+    result.textContent = "暂未收录" + captions[active];
   }
 
   function navigate() {
@@ -62,7 +74,7 @@ function initializeLibrary(input) {
     }
     if (listing) {
       panel.querySelector("h1").textContent = captions[active];
-      if (prior !== active && Object.hasOwn(captions, prior)) input.value = "";
+      if (prior !== active) input.value = "";
       filter();
     }
     const heading = panel.querySelector("h1");
