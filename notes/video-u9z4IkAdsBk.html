@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 写取款函数，哪些约定应该自动检查？ · 每日关注</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">跳到正文</a>
+<header>
+ <div class="utility-bar"><div class="frame utility"><time data-today></time>
+ <a class="search-link" href="../index.html#search"><span class="glass" aria-hidden="true"></span>搜索内容</a></div></div>
+ <div class="frame"><div class="masthead"><a class="brand" href="../index.html" aria-label="每日关注首页">每日关注</a></div></div>
+ <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#favorites">收藏</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
+</header>
+<main id="main-content" class="frame" tabindex="-1">
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>AI 写取款函数，哪些约定应该自动检查？</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=u9z4IkAdsBk" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：ArjanCodes">ArjanCodes <span aria-hidden="true">↗</span></a></div><p>北京时间 2026-12-18 · 依据 ArjanCodes 原视频时间戳文稿</p>
+<p>Arjan 用取款函数解释契约式设计。调用方要传入正数，账户余额则必须始终大于或等于零。编程助手可以改写函数内部的计算步骤，程序仍能依据这两条约定检查新实现。</p>
+<h2>用三个边界值试一试</h2>
+<p>假设账户里有 100 元。取 0 元违反输入约定，取 100 元后余额恰好为零，取 101 元就要防止账户透支。这组例子也说明了契约的局限。一个根本不扣钱的函数同样能保证余额非负，因此还应检查成功取款后余额究竟少了多少。</p>
+<div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
+ A[&quot;收到取款请求&quot;] --&gt; B{&quot;金额为正？&quot;}
+ B --&gt;|否| C[&quot;拒绝请求&quot;]
+ B --&gt;|是| D{&quot;余额足够？&quot;}
+ D --&gt;|否| C
+ D --&gt;|是| E[&quot;扣款并核对余额变化&quot;]
+</pre></div><h2>原视频讲解</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=u9z4IkAdsBk&amp;t=0s">0:00</a> 语言能自动执行的约束，有助于提升软件的可靠性。</li>
+<li><a href="https://www.youtube.com/watch?v=u9z4IkAdsBk&amp;t=8s">0:08</a> 作者把契约放到函数上，用取款操作举例。</li>
+<li><a href="https://www.youtube.com/watch?v=u9z4IkAdsBk&amp;t=15s">0:15</a> 区分取款金额必须为正和余额允许为零这两条规则。</li>
+<li><a href="https://www.youtube.com/watch?v=u9z4IkAdsBk&amp;t=31s">0:31</a> 当智能体编写大部分代码时，开发者还要能确认这些保证依然成立。</li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=u9z4IkAdsBk">原视频</a></p>
+</article>
+</main>
+</body></html>
