@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>短片｜让智能体逐页改网站，为什么卡片和配色慢慢变了？ · 每日关注</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">跳到正文</a>
+<header>
+ <div class="utility-bar"><div class="frame utility"><time data-today></time>
+ <a class="search-link" href="../index.html#search"><span class="glass" aria-hidden="true"></span>搜索内容</a></div></div>
+ <div class="frame"><div class="masthead"><a class="brand" href="../index.html" aria-label="每日关注首页">每日关注</a></div></div>
+ <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#favorites">收藏</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
+</header>
+<main id="main-content" class="frame" tabindex="-1">
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>短片｜让智能体逐页改网站，为什么卡片和配色慢慢变了？</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=OuiyLfJDjnE" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：ArjanCodes">ArjanCodes <span aria-hidden="true">↗</span></a></div><p>北京时间 2026-12-21 · 依据 ArjanCodes 原视频时间戳文稿</p>
+<p>Arjan 在自己的网站上发现，同一种卡片到了不同页面，样式和颜色已经有了细微差别。他解释说，在 T3 Code 这类围绕对话和任务组织工作的工具里，人容易把注意力放在眼前的改动上，忽略它和其他部分的关系。他的网站恰好缺少检查跨页一致性的机制。</p>
+<h2>给一次改动加一组对照</h2>
+<p>假设这次任务是把首页课程卡片的标题改成深蓝色。验收时，顺手打开课程列表，找出同一门课的卡片，在相同窗口宽度下对照。先确认两处标题是否应该同色，再决定改哪里。如果两处本该一致，就检查它们是否共用同一个颜色定义。如果首页有意突出推荐课程，就把例外写进组件的使用说明。</p>
+<div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
+ A[&quot;并排查看同一门课的卡片&quot;] --&gt; B{&quot;颜色差异有意为之？&quot;}
+ B --&gt;|是| C[&quot;记录推荐样式的适用条件&quot;]
+ B --&gt;|否| D[&quot;检查共用组件和颜色定义&quot;]
+ C --&gt; E[&quot;复查两个页面&quot;]
+ D --&gt; E
+</pre></div><h2>原视频讲解</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=OuiyLfJDjnE&amp;t=0s">0:00</a> 开发者在维护代码时，也会记住各部分怎样配合。</li>
+<li><a href="https://www.youtube.com/watch?v=OuiyLfJDjnE&amp;t=7s">0:07</a> 围绕对话和单项任务工作时，容易忽略整体。</li>
+<li><a href="https://www.youtube.com/watch?v=OuiyLfJDjnE&amp;t=15s">0:15</a> Arjan 注意到网站不同页面的卡片和配色逐渐出现差异。</li>
+<li><a href="https://www.youtube.com/watch?v=OuiyLfJDjnE&amp;t=23s">0:23</a> 他发现项目里缺少检查跨页一致性的机制。</li>
+</ul>
+<p>这段短片节选自 <a href="video-rwg_FHx0fJg.html">12 月 19 日收录的 T3 Code 完整演示</a>。</p>
+<p><a href="https://www.youtube.com/watch?v=OuiyLfJDjnE">原视频</a></p>
+</article>
+</main>
+</body></html>
