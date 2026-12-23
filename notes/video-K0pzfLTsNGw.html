@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>短片｜一个任务开一条对话，代码改完后谁来验收？ · 每日关注</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">跳到正文</a>
+<header>
+ <div class="utility-bar"><div class="frame utility"><time data-today></time>
+ <a class="search-link" href="../index.html#search"><span class="glass" aria-hidden="true"></span>搜索内容</a></div></div>
+ <div class="frame"><div class="masthead"><a class="brand" href="../index.html" aria-label="每日关注首页">每日关注</a></div></div>
+ <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#favorites">收藏</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
+</header>
+<main id="main-content" class="frame" tabindex="-1">
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>短片｜一个任务开一条对话，代码改完后谁来验收？</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=K0pzfLTsNGw" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：ArjanCodes">ArjanCodes <span aria-hidden="true">↗</span></a></div><p>北京时间 2026-12-23 · 依据 ArjanCodes 原视频时间戳文稿</p>
+<p>Arjan 用修复网站问题举例。每接到一个独立问题，他就新开一条对话。智能体完成修改后通知他，他可以打开网站看效果。确认后，智能体创建拉取请求，留出审阅机会，再执行合并。</p>
+<h2>让同一条对话保留验收依据</h2>
+<p>假设用户报告「筛选后翻页，筛选条件丢了」。开头可以写下复现步骤和预期结果。收到完成通知后，照着原步骤选中一个分类、翻到第二页，检查筛选框和结果列表是否都保留了该分类。要是仍有问题，就在这条对话里补上实际结果。</p>
+<div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart LR
+ A[&quot;新对话记录一个问题&quot;] --&gt; B[&quot;智能体修改并通知&quot;]
+ B --&gt; C{&quot;按原步骤复测通过？&quot;}
+ C --&gt;|否| B
+ C --&gt;|是| D[&quot;确认并创建拉取请求&quot;]
+ D --&gt; E[&quot;按项目规则审阅和合并&quot;]
+</pre></div><h2>原视频讲解</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=K0pzfLTsNGw&amp;t=0s">0:00</a> 为待修复的问题单独开一条对话。</li>
+<li><a href="https://www.youtube.com/watch?v=K0pzfLTsNGw&amp;t=7s">0:07</a> 收到完成通知后查看网站，确认修改，再创建拉取请求。</li>
+<li><a href="https://www.youtube.com/watch?v=K0pzfLTsNGw&amp;t=15s">0:15</a> Arjan 介绍自己的审阅和合并习惯。</li>
+</ul>
+<p>这段短片节选自<a href="video-rwg_FHx0fJg.html">此前收录的 T3 Code 完整演示</a>。</p>
+<p><a href="https://www.youtube.com/watch?v=K0pzfLTsNGw">原视频</a></p>
+</article>
+</main>
+</body></html>
