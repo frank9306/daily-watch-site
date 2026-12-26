@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从网店重复扣款看 15 种智能体模式，哪些步骤交给代码？ · 每日关注</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">跳到正文</a>
+<header>
+ <div class="utility-bar"><div class="frame utility"><time data-today></time>
+ <a class="search-link" href="../index.html#search"><span class="glass" aria-hidden="true"></span>搜索内容</a></div></div>
+ <div class="frame"><div class="masthead"><a class="brand" href="../index.html" aria-label="每日关注首页">每日关注</a></div></div>
+ <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#favorites">收藏</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
+</header>
+<main id="main-content" class="frame" tabindex="-1">
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>从网店重复扣款看 15 种智能体模式，哪些步骤交给代码？</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=2JahoOOwHrQ" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：ArjanCodes">ArjanCodes <span aria-hidden="true">↗</span></a></div><p>北京时间 2026-12-26 · 依据 ArjanCodes 原视频时间戳文稿</p>
+<p>网店偶尔会向顾客收两次钱。直接让智能体修复，它可能给出一份看起来合理的改动，却从未复现故障。Arjan 用这个例子说明，设计流程时可以先问两个问题。下一步能不能事先写清楚？改完之后，什么结果才算修好了？</p>
+<h2>从复现到验收</h2>
+<div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart TD
+ A[&quot;收到重复扣款报告&quot;] --&gt; B{&quot;能稳定复现吗？&quot;}
+ B --&gt;|能| C[&quot;按顺序复现、定位和修复&quot;]
+ B --&gt;|不能| D[&quot;查日志，依据结果选择下一步&quot;]
+ D --&gt; E[&quot;找到触发条件并写出复现用例&quot;]
+ E --&gt; C
+ C --&gt; F{&quot;同一订单只扣一次吗？&quot;}
+ F --&gt;|否| D
+ F --&gt;|是| G[&quot;检查改动并交给人复核&quot;]
+</pre></div><p>图里最值得停下来的是最后一次判断。可以在测试环境模拟一次超时，让支付请求已经成功，但调用方没收到响应。再用同一笔订单重试，检查模拟账本里究竟产生了几笔扣款。即使两次请求都返回成功，也要核对最终记录。</p>
+<h2>按遇到的问题选模式</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=2JahoOOwHrQ&amp;t=64s">1:04</a> <strong>步骤固定。</strong> 用提示链把复现、定位和修改串起来。每一步都要留下下一步能用的结果，例如能触发故障的输入。</li>
+<li><a href="https://www.youtube.com/watch?v=2JahoOOwHrQ&amp;t=103s">1:43</a> <strong>工单类型不同。</strong> 用路由把故障和功能请求分开。用户想加深色模式，走复现故障的流程就会卡住。</li>
+<li><a href="https://www.youtube.com/watch?v=2JahoOOwHrQ&amp;t=142s">2:22</a> <strong>检查互不依赖。</strong> 安全、测试和代码风格可以并行审查，最后合并意见。</li>
+<li><a href="https://www.youtube.com/watch?v=2JahoOOwHrQ&amp;t=185s">3:05</a> <strong>故障偶发。</strong> 给智能体读取日志的工具。它提出查询，程序实际执行，再由智能体根据返回值决定查哪里。</li>
+<li><a href="https://www.youtube.com/watch?v=2JahoOOwHrQ&amp;t=202s">3:22</a> <strong>线索在变化。</strong> ReAct 让每次观察影响下一步。调查持续得久，可以先列计划，每查清一件事就更新一次。</li>
+<li><a href="https://www.youtube.com/watch?v=2JahoOOwHrQ&amp;t=254s">4:14</a> <strong>任务需要拆分。</strong> 编排者把问题分给多个执行者，收齐结果后统一整理。</li>
+<li><a href="https://www.youtube.com/watch?v=2JahoOOwHrQ&amp;t=275s">4:35</a> <strong>接手人变了。</strong> 当顾客提出退款，排查故障的智能体可以把对话交给负责退款的智能体，顾客不用重复解释。</li>
+<li><a href="https://www.youtube.com/watch?v=2JahoOOwHrQ&amp;t=328s">5:28</a> <strong>修复需要复核。</strong> 把写补丁和评估补丁分开。也可以让原智能体自查，但同一个误解可能再次出现。</li>
+<li><a href="https://www.youtube.com/watch?v=2JahoOOwHrQ&amp;t=368s">6:08</a> <strong>已有明确标准。</strong> 让能复现问题的测试来判断修复是否有效。若多个候选都通过，再比较哪一个更合适。</li>
+<li><a href="https://www.youtube.com/watch?v=2JahoOOwHrQ&amp;t=436s">7:16</a> <strong>引用了旧接口。</strong> 先检索当前版本的文档，再把相关内容交给模型。下次还要用的项目经验可以写进技能文件。</li>
+<li><a href="https://www.youtube.com/watch?v=2JahoOOwHrQ&amp;t=502s">8:22</a> <strong>改动即将上线。</strong> 自动拦下没有跑测试的变更，另留一个让人决定是否继续的环节。</li>
+<li><a href="https://www.youtube.com/watch?v=2JahoOOwHrQ&amp;t=555s">9:15</a> <strong>某一步超时。</strong> 先判断重复执行会产生什么后果。重跑测试和重新发起一笔扣款的后果不同，原片用幂等键解释怎样识别同一次支付。</li>
+<li><a href="https://www.youtube.com/watch?v=2JahoOOwHrQ&amp;t=623s">10:23</a> <strong>决定从哪里开始。</strong> 作者建议先把已知步骤写进代码。需要临场判断时，再把选择权交给能调用工具、运行测试的智能体。</li>
+</ul>
+<p>如果只想先弄清几个名词，可以看<a href="video-F9K7agvyMlI.html">同日发布的短片导读</a>。</p>
+<p><a href="https://www.youtube.com/watch?v=2JahoOOwHrQ">原视频</a></p>
+</article>
+</main>
+</body></html>
