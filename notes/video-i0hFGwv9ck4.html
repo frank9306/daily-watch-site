@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>短片｜智能体说修好了，为什么顾客还会被扣两次钱？ · 每日关注</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">跳到正文</a>
+<header>
+ <div class="utility-bar"><div class="frame utility"><time data-today></time>
+ <a class="search-link" href="../index.html#search"><span class="glass" aria-hidden="true"></span>搜索内容</a></div></div>
+ <div class="frame"><div class="masthead"><a class="brand" href="../index.html" aria-label="每日关注首页">每日关注</a></div></div>
+ <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#favorites">收藏</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
+</header>
+<main id="main-content" class="frame" tabindex="-1">
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>短片｜智能体说修好了，为什么顾客还会被扣两次钱？</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=i0hFGwv9ck4" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：ArjanCodes">ArjanCodes <span aria-hidden="true">↗</span></a></div><p>北京时间 2026-12-28 · 依据 ArjanCodes 原视频时间戳文稿</p>
+<p>智能体交回了修复报告，顾客的账单上却仍有两笔扣款。Arjan 用这个例子介绍两种复核办法。可以让另一个智能体负责验收，发现问题就把证据交回去重改。也可以让写补丁的智能体自查，开销较小，但它可能沿用第一次的错误假设。</p>
+<h2>让复核者看到什么？</h2>
+<p>沿用片中的例子，假设补丁只给网页的付款按钮加了防连点。写代码的智能体可能会再次点击按钮，确认它已经变灰。可如果重复请求来自后台超时重试，按钮变灰和顾客被扣两次钱完全可能同时发生。</p>
+<p>可以把下面的任务交给复核者，先让它从顾客的账单查起。</p>
+<blockquote>
+<p>在模拟支付环境里，让第一笔扣款成功，但让调用方等不到回执。用同一订单重试一次。分别记录修复前后这笔订单的成功扣款数和总金额。若旧版本没有出现重复扣款，说明还没复现这次故障。</p>
+</blockquote>
+<div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart TD
+ A[&quot;旧版模拟回执丢失并重试&quot;] --&gt; B{&quot;能复现重复扣款吗？&quot;}
+ B --&gt;|否| C[&quot;核对触发条件&quot;]
+ B --&gt;|是| D[&quot;在补丁版本重放相同请求&quot;]
+ D --&gt; E{&quot;只扣一次且金额正确吗？&quot;}
+ E --&gt;|否| F[&quot;附上请求顺序和账本记录，交回修改&quot;]
+ E --&gt;|是| G[&quot;记录这条复现用例已通过&quot;]
+</pre></div><p>这是根据短片设计的练习。它让两份工作有了不同的产物。修改者提交补丁，复核者交回一组可以重放的请求和修复前后的结果。</p>
+<h2>原视频时间点</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=i0hFGwv9ck4&amp;t=0s">0:00</a> 智能体报告修复完成，顾客却仍被重复扣款。</li>
+<li><a href="https://www.youtube.com/watch?v=i0hFGwv9ck4&amp;t=19s">0:19</a> 作者介绍由一个智能体修改、另一个智能体评估的做法。</li>
+<li><a href="https://www.youtube.com/watch?v=i0hFGwv9ck4&amp;t=27s">0:27</a> 验收未通过时，原来的智能体继续修改。</li>
+<li><a href="https://www.youtube.com/watch?v=i0hFGwv9ck4&amp;t=35s">0:35</a> 如果开销有限，可以让同一个智能体回顾自己的决定。</li>
+<li><a href="https://www.youtube.com/watch?v=i0hFGwv9ck4&amp;t=49s">0:49</a> 自查的局限在于，同样的判断错误可能反复出现。</li>
+</ul>
+<p>这段短片节选自<a href="video-2JahoOOwHrQ.html">网店重复扣款与 15 种智能体模式</a>。</p>
+<p><a href="https://www.youtube.com/watch?v=i0hFGwv9ck4">原视频</a></p>
+</article>
+</main>
+</body></html>
