@@ -8,6 +8,23 @@ function updateEdition() {
   date.dateTime = today;
   date.textContent = year + " 年 " + Number(month) + " 月 " + Number(day) + " 日";
 
+  const watch = document.querySelector("#alerts [data-checked]");
+  if (watch) {
+    const stamp = watch.dataset.checked.slice(0, 10);
+    for (const item of watch.querySelectorAll("[data-signal]")) {
+      const tag = item.querySelector(".signal-tag");
+      if (stamp !== today && tag.textContent.startsWith("今日")) {
+        tag.textContent = tag.textContent.replace("今日", "当日");
+      }
+      if (item.dataset.expires && Date.parse(item.dataset.expires) <= Date.now()) {
+        if (item.dataset.signal === "rumor") item.hidden = true;
+        else tag.textContent = "执行待核";
+      }
+    }
+    const link = document.querySelector(".watch-bar");
+    if (link && stamp !== today) link.querySelector("strong").textContent = stamp.slice(5) + " 记录 →";
+  }
+
   const edition = document.querySelector("[data-edition-date]");
   if (!edition) return;
   const isToday = edition.dataset.editionDate === today;
@@ -18,6 +35,7 @@ function updateEdition() {
   document.querySelector("#edition-count").textContent = "收录 " + entryCount + " 篇";
 }
 updateEdition();
+if (document.querySelector("[data-edition-date]")) setInterval(updateEdition, 60000);
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") updateEdition();
 });
