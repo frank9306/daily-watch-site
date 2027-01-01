@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星辰 Xing4.1-Flash 读百万词元时，四层共用一次检索能省什么？ · 每日关注</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">跳到正文</a>
+<header>
+ <div class="utility-bar"><div class="frame utility"><time data-today></time>
+ <a class="search-link" href="../index.html#search"><span class="glass" aria-hidden="true"></span>搜索内容</a></div></div>
+ <div class="frame"><div class="masthead"><a class="brand" href="../index.html" aria-label="每日关注首页">每日关注</a></div></div>
+ <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#favorites">收藏</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
+</header>
+<main id="main-content" class="frame" tabindex="-1">
+<article class="reader"><a class="back" href="../index.html#news">返回目录</a><p class="eyebrow">新闻</p><h1>星辰 Xing4.1-Flash 读百万词元时，四层共用一次检索能省什么？</h1><div class="reader-source"><a class="source-link" href="https://www.ithome.com/1/050/221.htm" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：IT之家">IT之家 <span aria-hidden="true">↗</span></a></div><p>北京时间 2026-12-31 · 据 IT之家报道、星辰团队模型说明和权重文件记录整理</p>
+<p>中国电信星辰团队的 Xing4.1-Flash 面向编程和多步骤任务，原生支持 100 万词元上下文。权重文件在 12 月 30 日已经公开，次日的报道补充了训练与推理细节。这里最值得细看的是长文本里反复查找相关内容的开销。</p>
+<h2>四层怎样少查三次</h2>
+<p>想象一个编程助手要在整个仓库里找出某个接口的调用点。面对很长的上下文，模型需要挑出一小批值得重点读取的位置。团队采用的 IndexShare 让每四层共用一组入选位置，组内的索引器原本执行四次，现在执行一次。</p>
+<p>由此减少的 <strong>75%</strong> 指组内索引器的执行次数。各层仍要利用这些位置计算注意力，还要完成模型的其他运算。实际能快多少，要看检索在整次请求里占了多少时间。</p>
+<h2>部署前再看两个数字</h2>
+<p>模型共有 2,850 亿参数，每次处理一个词元时约激活 170 亿。稀疏混合专家架构允许每次只用一部分专家，但下一次可能用到另一组。估算存储和内存时，还需要考虑完整权重、量化方式和长文本缓存。</p>
+<p>可以固定同一份代码、同一道跨文件修改任务和一套测试，分别提供精简上下文和整个仓库。记录首字等待、峰值内存、遗漏的调用点以及跑通测试的总成本，再决定哪些工作值得一次读入百万词元。</p>
+<p><a href="https://www.ithome.com/1/050/221.htm">原文</a> · <a href="https://huggingface.co/XingChen-AGI/Xing4.1-Flash/blob/main/README_ZH.md">模型中文说明</a> · <a href="https://huggingface.co/XingChen-AGI/Xing4.1-Flash/tree/a10e20b6a9dac89188a5c71feb858e659e0b8654">12 月 30 日的权重清单</a></p>
+</article>
+</main>
+</body></html>

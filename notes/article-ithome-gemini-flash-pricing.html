@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini 两款 Flash 调价，跑一千次请求要多花多少？ · 每日关注</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">跳到正文</a>
+<header>
+ <div class="utility-bar"><div class="frame utility"><time data-today></time>
+ <a class="search-link" href="../index.html#search"><span class="glass" aria-hidden="true"></span>搜索内容</a></div></div>
+ <div class="frame"><div class="masthead"><a class="brand" href="../index.html" aria-label="每日关注首页">每日关注</a></div></div>
+ <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#favorites">收藏</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
+</header>
+<main id="main-content" class="frame" tabindex="-1">
+<article class="reader"><a class="back" href="../index.html#news">返回目录</a><p class="eyebrow">新闻</p><h1>Gemini 两款 Flash 调价，跑一千次请求要多花多少？</h1><div class="reader-source"><a class="source-link" href="https://www.ithome.com/1/050/618.htm" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：IT之家">IT之家 <span aria-hidden="true">↗</span></a></div><p>北京时间 2026-12-31 · 据 IT之家报道和 Google AI Studio 价目表整理</p>
+<p>Google 为 Gemini 3.8 Flash 和 3.6 Flash 列出了新价格。从 2027 年 1 月 1 日起，按标准付费档计算，两款模型处理同样数量的文本，输入和输出费用都翻了一倍。用它们定时做摘要的人，可以先翻一翻上周的用量记录。</p>
+<h2>把一次调用换算成一张账单</h2>
+<p>假设一次任务读入 1 万个词元，计费输出 2,000 个词元，连续做 1,000 次。这里按普通请求计算，输出包括思考词元，暂时不计缓存、批处理和其他工具费用。</p>
+<ul>
+<li><strong>输入共 1,000 万个词元</strong>。每百万从 0.75 美元调至 1.50 美元，这部分从 7.50 美元升到 15 美元。</li>
+<li><strong>输出共 200 万个词元</strong>。每百万从 3.75 美元调至 7.50 美元，这部分也从 7.50 美元升到 15 美元。</li>
+</ul>
+<p>这组任务合计从 <strong>15 美元变成 30 美元</strong>。虽然输出长度只有输入的五分之一，两笔费用却一样高。若只看读入了多少篇文章，就会漏掉一半成本。</p>
+<h2>先查哪条记录</h2>
+<p>从最近的账单挑一天，按模型版本和计费档分组，再把缓存命中、普通输入和计费输出分开。若相同的背景材料反复出现，可以试算缓存费用。若最终只用到一段短摘要，先检查实际生成和思考用了多少词元。两项优化都可以拿同一组原文验证，看节省费用后是否漏掉了关键事实。</p>
+<p><a href="https://www.ithome.com/1/050/618.htm">原文</a> · <a href="https://aistudio.google.com/docs/pricing">Google AI Studio 官方定价</a></p>
+</article>
+</main>
+</body></html>

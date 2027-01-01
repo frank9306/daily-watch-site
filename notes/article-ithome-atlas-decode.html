@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas 跑 DeepSeek 每秒 5,078 个词元，为什么首字还要等近 6 秒？ · 每日关注</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">跳到正文</a>
+<header>
+ <div class="utility-bar"><div class="frame utility"><time data-today></time>
+ <a class="search-link" href="../index.html#search"><span class="glass" aria-hidden="true"></span>搜索内容</a></div></div>
+ <div class="frame"><div class="masthead"><a class="brand" href="../index.html" aria-label="每日关注首页">每日关注</a></div></div>
+ <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#favorites">收藏</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
+</header>
+<main id="main-content" class="frame" tabindex="-1">
+<article class="reader"><a class="back" href="../index.html#news">返回目录</a><p class="eyebrow">新闻</p><h1>Atlas 跑 DeepSeek 每秒 5,078 个词元，为什么首字还要等近 6 秒？</h1><div class="reader-source"><a class="source-link" href="https://www.ithome.com/1/050/668.htm" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：IT之家">IT之家 <span aria-hidden="true">↗</span></a></div><p>北京时间 2026-12-31 · 据 IT之家转述的华为计算测试数据整理</p>
+<p>华为用 Atlas 650E 部署 DeepSeek-V4.1-Flash，给出了两组很容易被读到一起的数字。一个衡量多路请求同时生成时，硬件每秒能处理多少词元。另一个衡量请求发出去以后，一个人多久能看到回答开头。两次测试连缓存条件都不同。</p>
+<h2>同样读入 128K，分别测了什么</h2>
+<p>测试使用 vLLM-Ascend v0.35.0rc 概念验证版，两台服务器共 16 张卡。一台负责读入提示，另一台负责生成。以下两组都设为输入 128K、输出 1K。</p>
+<ul>
+<li><strong>只看生成阶段</strong>。KV 缓存命中率为 100%，每个输出词元的生成时延限制在 20 毫秒以内。此时按单卡折算，纯解码吞吐达到每秒 5,078 个词元。</li>
+<li><strong>从提交请求开始计时</strong>。缓存复用率为 90%，整套系统每秒处理 12.50 个请求。满载平均首字等待 5.90 秒，单用户看到的生成速度超过每秒 120 个词元。</li>
+</ul>
+<h2>放回自己的工作流</h2>
+<p>试着让助手先读一份长报告，再围绕同一份报告连续追问。第一轮要处理大量新文本，后续问题可能复用前文。把首次提问和连续追问分开计时，分别记下首字等待和完整回答耗时。如果服务要同时接待很多人，再加一列并发时每秒完成的请求数。这样才能区分读入慢、排队久和生成慢。</p>
+<p><a href="https://www.ithome.com/1/050/668.htm">原文</a></p>
+</article>
+</main>
+</body></html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>短片｜请求超时了，智能体怎样重试才不会扣两次款？ · 每日关注</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">跳到正文</a>
+<header>
+ <div class="utility-bar"><div class="frame utility"><time data-today></time>
+ <a class="search-link" href="../index.html#search"><span class="glass" aria-hidden="true"></span>搜索内容</a></div></div>
+ <div class="frame"><div class="masthead"><a class="brand" href="../index.html" aria-label="每日关注首页">每日关注</a></div></div>
+ <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#favorites">收藏</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
+</header>
+<main id="main-content" class="frame" tabindex="-1">
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>短片｜请求超时了，智能体怎样重试才不会扣两次款？</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=-eB_nyY3Oc4" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：ArjanCodes">ArjanCodes <span aria-hidden="true">↗</span></a></div><p>北京时间 2027-01-01 · 依据 ArjanCodes 原视频时间戳文稿和 Stripe 接口说明整理</p>
+<p>智能体在最后一步等不到服务器回应，重新跑一遍任务可能让已经完成的动作再执行一次。Arjan 举了测试服务器和付款两个例子。测试没有返回结果时可以考虑重试，付款却可能已经成功，只是回执在路上丢了。</p>
+<h2>先找出最后一次确定成功的位置</h2>
+<p>假设订单已创建，付款请求发出后超时。保留订单号和请求记录，先查这笔付款的状态。查到成功就沿用原结果，后面只补未完成的步骤。若还不能确定，接下来要看接口能否识别同一笔操作。</p>
+<div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart TD
+ A[&quot;付款请求超时&quot;] --&gt; B{&quot;查询原订单的结果&quot;}
+ B --&gt;|已完成| C[&quot;沿用原结果，继续后续步骤&quot;]
+ B --&gt;|仍未知| D{&quot;接口支持本次请求的幂等重试吗？&quot;}
+ D --&gt;|支持| E[&quot;在有效期内复用原键和参数&quot;]
+ D --&gt;|不支持| F[&quot;暂停扣款，等待回执或人工核对&quot;]
+</pre></div><p>幂等键可以理解为一次业务操作的编号。以 Stripe 为例，如果首次请求已经带上这个键，在服务约定的期限和条件内，用相同的键和参数重试，服务就能识别这次重复提交。超时后临时换一个新键，服务就可能把它当成另一笔操作。</p>
+<h2>做一次不涉及真扣款的练习</h2>
+<p>用模拟服务记录付款次数。让它第一次记账成功后故意不返回回执，再让智能体恢复执行。验收时同时查看两件事，模拟账本只有一笔记录，后续通知也只发出一次。接着换一张新订单，确认新订单能独立完成。</p>
+<h2>原视频时间点</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=-eB_nyY3Oc4&amp;t=0s">0:00</a> 测试服务器超时，任务需要从故障中恢复。</li>
+<li><a href="https://www.youtube.com/watch?v=-eB_nyY3Oc4&amp;t=8s">0:08</a> 保留已经完成的工作，只重试出错的步骤。</li>
+<li><a href="https://www.youtube.com/watch?v=-eB_nyY3Oc4&amp;t=16s">0:16</a> 付款有重复执行的风险，重试前先确认幂等性。</li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=-eB_nyY3Oc4">原视频</a> · <a href="video-2JahoOOwHrQ.html">配套长视频笔记</a> · <a href="https://docs.stripe.com/api/idempotent_requests">Stripe 幂等请求说明</a></p>
+</article>
+</main>
+</body></html>
