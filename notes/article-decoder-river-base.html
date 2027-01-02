@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>River-1-Base 开放权重，四个人做出的模型怎样衡量训练效率？ · 每日关注</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">跳到正文</a>
+<header>
+ <div class="utility-bar"><div class="frame utility"><time data-today></time>
+ <a class="search-link" href="../index.html#search"><span class="glass" aria-hidden="true"></span>搜索内容</a></div></div>
+ <div class="frame"><div class="masthead"><a class="brand" href="../index.html" aria-label="每日关注首页">每日关注</a></div></div>
+ <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#favorites">收藏</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
+</header>
+<main id="main-content" class="frame" tabindex="-1">
+<article class="reader"><a class="back" href="../index.html#news">返回目录</a><p class="eyebrow">新闻</p><h1>River-1-Base 开放权重，四个人做出的模型怎样衡量训练效率？</h1><div class="reader-source"><a class="source-link" href="https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training/" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：THE DECODER">THE DECODER <span aria-hidden="true">↗</span></a></div><p>北京时间 2027-01-01 · 据 THE DECODER、River AI 技术报告和首版权重文件整理</p>
+<p>River AI 在 2026 年 12 月 31 日发布 River-1-Base。团队称，4 个人花约 60 天完成了从系统搭建到训练的工作。公开仓库首版包含 254 个权重分片。需要留意的是，这是一款预训练基座模型，适合进一步训练和评估。</p>
+<h2>总参数和每次计算量差得有多远</h2>
+<p>这款模型共有 <strong>2.66 万亿参数</strong>，处理一个词元时约激活 <strong>528 亿参数</strong>，支持百万词元上下文。稀疏路由让不同输入用到不同的专家。每次动用的参数相对少，有利于减少计算，但完整权重依然需要存放。</p>
+<h2>团队怎样比较模型</h2>
+<p>报告从一批模型训练截止之后出现的开源代码中选取样本，衡量模型预测这些代码时，每个原始字节平均需要多少比特来描述。这个值越低，说明模型在这批文本上预测得越准。用字节作分母，还能减少不同分词方式对比较的干扰。</p>
+<p>如果目标是找一个能修好项目的编程助手，还要再做一次实际任务测试。比如，把同一份缺陷报告和相同的测试交给候选模型，比较跑通所需的尝试次数和算力成本。预测代码、遵循指令和完成跨文件修改，分别考验不同能力。</p>
+<h2>和今天发布的 Arcee Neo 放在一起看</h2>
+<p>同样想把计算用得更有效，Neo-Flash-Base 选择让中间 24 层重复运行三次，物理上 48 层的网络形成了 96 层的计算路径。Neo-Lite-Base 则把每个词元实际激活的参数量压到约 40.7 亿。比较它们时，要分开记录总参数、每轮计算量和计算重复了几次。三项数据合起来，才更容易解释机器上的延迟。</p>
+<p><a href="https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training/">原文</a> · <a href="https://river.ai/river-1-base">River AI 技术报告</a> · <a href="https://huggingface.co/riverai-org/River-1-Base/tree/5cda25dec1406aad29c73dbe2c087a0ec05225ba">首版权重清单</a> · <a href="https://www.ithome.com/1/050/790.htm">IT之家中文报道</a> · <a href="https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base">Arcee 两款基座的技术说明</a></p>
+</article>
+</main>
+</body></html>

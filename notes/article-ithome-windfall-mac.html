@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M4 Mac 外接显卡跑大模型，速度翻倍的前提是什么？ · 每日关注</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">跳到正文</a>
+<header>
+ <div class="utility-bar"><div class="frame utility"><time data-today></time>
+ <a class="search-link" href="../index.html#search"><span class="glass" aria-hidden="true"></span>搜索内容</a></div></div>
+ <div class="frame"><div class="masthead"><a class="brand" href="../index.html" aria-label="每日关注首页">每日关注</a></div></div>
+ <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#favorites">收藏</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
+</header>
+<main id="main-content" class="frame" tabindex="-1">
+<article class="reader"><a class="back" href="../index.html#news">返回目录</a><p class="eyebrow">新闻</p><h1>M4 Mac 外接显卡跑大模型，速度翻倍的前提是什么？</h1><div class="reader-source"><a class="source-link" href="https://www.ithome.com/1/050/841.htm" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：IT之家">IT之家 <span aria-hidden="true">↗</span></a></div><p>北京时间 2027-01-01 · 据 IT之家报道和开发者 Jeff Geerling 的 Windfall 实测整理</p>
+<p>Jeff Geerling 用第三方驱动 Windfall，让一台搭载 M4 的 Mac 同时使用内置图形处理器和外接显卡。他展示的不只是一组跑分，还有一个更实际的问题，模型太大、单靠机器本身运行吃力时，外接显存能帮多少忙？</p>
+<h2>先把跑分对应到正确的显卡</h2>
+<p>在大模型这组实验里，开发者用的是 <strong>AMD Radeon RX 9070 XT</strong> 和 M4 内置 GPU，运行约 33 GB 的 Qwen3 Next 80B A3B 量化版。他报告这套组合的速度约为只用机器内部资源时的两倍。报道标题里出现的另一张高端显卡，不能拿来替代这组模型实验的配置。</p>
+<p>当模型能留在显存里反复计算时，外置显卡的优势比较容易发挥。若应用需要频繁把数据搬回主机，雷雳链路就可能抵消一部分收益。用视频编解码和用模型连续生成文本，得到的结果可能差很多。</p>
+<h2>为什么值得先等一等</h2>
+<p>开发者披露的实际验证机型只有 M4 Mac mini 和 MacBook Air。当时的实验驱动还要求降低系统完整性保护，作者也不建议日常机器这样做。对主力工作机，先保留系统保护，等兼容和安装条件更成熟，再按自己的模型、输入长度与生成速度做判断。</p>
+<p><a href="https://www.ithome.com/1/050/841.htm">原文</a> · <a href="https://www.jeffgeerling.com/blog/2026/windfall-gpu-driver-for-macos/">Jeff Geerling 的配置、图表与限制</a></p>
+</article>
+</main>
+</body></html>

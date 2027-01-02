@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude 发给反欺诈服务商的数据里，为什么连会话标题也值得查？ · 每日关注</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">跳到正文</a>
+<header>
+ <div class="utility-bar"><div class="frame utility"><time data-today></time>
+ <a class="search-link" href="../index.html#search"><span class="glass" aria-hidden="true"></span>搜索内容</a></div></div>
+ <div class="frame"><div class="masthead"><a class="brand" href="../index.html" aria-label="每日关注首页">每日关注</a></div></div>
+ <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#favorites">收藏</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
+</header>
+<main id="main-content" class="frame" tabindex="-1">
+<article class="reader"><a class="back" href="../index.html#news">返回目录</a><p class="eyebrow">新闻</p><h1>Claude 发给反欺诈服务商的数据里，为什么连会话标题也值得查？</h1><div class="reader-source"><a class="source-link" href="https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：THE DECODER">THE DECODER <span aria-hidden="true">↗</span></a></div><p>北京时间 2027-01-01 · 据 THE DECODER 报道和 Anthropic 帮助中心公告整理</p>
+<p>Anthropic 披露，Claude 曾误将部分会话、项目和作品的标题，以及页面地址发送给反欺诈服务商 Sift。标题有时会直接摘取用户输入，链接里也可能带着预填的提示词。即使收件方看不到整场对话，一行标题仍可能说出客户是谁、项目在做什么。</p>
+<h2>先按使用入口分清范围</h2>
+<ul>
+<li><strong>Claude 网页和桌面应用</strong>。公告列出的标题共享时间为 2024 年 6 月至 2026 年 12 月，覆盖各档套餐。</li>
+<li><strong>Claude Code</strong>。网页版涉及 2026 年 1 月至 5 月，桌面应用中的 Claude Code 涉及当年 1 月至 12 月。公告把终端命令行版本排除在这项标题共享之外。</li>
+<li><strong>API 与手机端</strong>。据 Anthropic 说明，完整会话及 API 请求和响应未分享给 Sift。少数授予位置权限的移动设备可能另有位置数据被收集。</li>
+</ul>
+<h2>有哪些可以马上做的事</h2>
+<p>官方建议刷新打开的网页、重启桌面应用，手机端确认版本至少为 1.260709。厂商称正与 Sift 处理相关数据删除。更新客户端和确认历史数据已删除是两项独立工作。</p>
+<p>团队可以顺手检查项目命名。例如，会议、文档和会话标题都用内部项目代号，客户全名、合同金额等信息只放在权限合适的正文里。这样即便标题出现在通知栏或共享屏幕上，暴露的信息也更少。</p>
+<p><a href="https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/">原文</a> · <a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider">Anthropic 说明、适用范围与更新建议</a></p>
+</article>
+</main>
+</body></html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex 关闭分析后为什么还会发送代码变更？ · 每日关注</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">跳到正文</a>
+<header>
+ <div class="utility-bar"><div class="frame utility"><time data-today></time>
+ <a class="search-link" href="../index.html#search"><span class="glass" aria-hidden="true"></span>搜索内容</a></div></div>
+ <div class="frame"><div class="masthead"><a class="brand" href="../index.html" aria-label="每日关注首页">每日关注</a></div></div>
+ <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#favorites">收藏</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
+</header>
+<main id="main-content" class="frame" tabindex="-1">
+<article class="reader"><a class="back" href="../index.html#news">返回目录</a><p class="eyebrow">新闻</p><h1>Codex 关闭分析后为什么还会发送代码变更？</h1><div class="reader-source"><a class="source-link" href="https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：THE DECODER">THE DECODER <span aria-hidden="true">↗</span></a></div><p>北京时间 2027-01-01 · 据 THE DECODER、IT之家和 OpenAI 的 Tibo 公开回应整理</p>
+<p>在 Git 项目里使用 Codex 桌面端时，一些用户即使关闭了分析，客户端仍会把本地代码的改动发给 OpenAI。Tibo 确认，去年 6 月引入的缺陷让这类记录漏掉了设置检查。团队已停用相关功能，并在服务器端拦下这类事件。</p>
+<h2>三件事要分开核实</h2>
+<ul>
+<li><strong>传了什么</strong>。问题涉及一轮对话结束时记录的代码差异。研究者用模拟项目做的测试表明，部分尚未提交的改动也可能出现在记录里。</li>
+<li><strong>拿来做什么</strong>。Tibo 表示，关闭训练的设置由服务端执行，这批误传的数据没有被用于训练。这是厂商的说明，客户端确实发生过传输。</li>
+<li><strong>旧记录还在吗</strong>。IT之家引述的后续回应称，误收数据的删除工作已经启动。现有材料还不能确认清理已经全部完成。</li>
+</ul>
+<h2>项目负责人今天能查什么</h2>
+<p>先把使用过的产品、客户端和时间范围列出来。问清当时允许工具访问哪些目录、这些目录是否包含本来就不该进入项目的敏感资料。若有具体暴露迹象，交给团队按既有流程评估，把受影响的材料和后续处理分开记录。</p>
+<p>这次披露无法判断某一个人的文件是否被传送。单凭设置页截图，也无法还原当时真正发生的数据流。</p>
+<p><a href="https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/">原文</a> · <a href="https://x.com/thsottiaux/status/2138705110570336332">Tibo 的回应</a> · <a href="https://www.ithome.com/1/050/788.htm">IT之家跟进</a></p>
+</article>
+</main>
+</body></html>

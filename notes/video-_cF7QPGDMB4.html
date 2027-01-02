@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>给创作者付款，为什么要把「验收通过」和「钱已付出」分开？ · 每日关注</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">跳到正文</a>
+<header>
+ <div class="utility-bar"><div class="frame utility"><time data-today></time>
+ <a class="search-link" href="../index.html#search"><span class="glass" aria-hidden="true"></span>搜索内容</a></div></div>
+ <div class="frame"><div class="masthead"><a class="brand" href="../index.html" aria-label="每日关注首页">每日关注</a></div></div>
+ <div class="navigation"><nav class="frame nav-inner" aria-label="版面导航"><a href="../index.html#home">今日</a><a href="../index.html#news">新闻</a><a href="../index.html#blog">Blog</a><a href="../index.html#tutorial">教程</a><a href="../index.html#favorites">收藏</a><a href="../index.html#archive">往期索引</a><a href="../index.html#sources">订阅来源</a></nav></div>
+</header>
+<main id="main-content" class="frame" tabindex="-1">
+<article class="reader"><a class="back" href="../index.html#tutorial">返回目录</a><p class="eyebrow">教程</p><h1>给创作者付款，为什么要把「验收通过」和「钱已付出」分开？</h1><div class="reader-source"><a class="source-link" href="https://www.youtube.com/watch?v=_cF7QPGDMB4" target="_blank" rel="noopener noreferrer" aria-label="打开发布来源：ArjanCodes">ArjanCodes <span aria-hidden="true">↗</span></a></div><p>北京时间 2027-01-02 · 依据 ArjanCodes 原视频和时间戳文稿整理</p>
+<p>Arjan 做过一个帮助品牌和创作者合作的平台。一次测试活动里，三位创作者的款项没有成功发出，后台却显示活动已经结束。团队几天后偶然查看支付服务的后台，才发现这个问题。视频从这次失误出发，解释写代码前最值得想清楚的四个问题。</p>
+<h2>一、现在要把整个平台做完吗？</h2>
+<p>团队一开始并不知道品牌和创作者想怎样合作。于是先做了一个内部管理面板，由自己人接洽双方、登记资料、检查交付。需求还在频繁变动时，调整内部流程比请所有客户重新适应一遍更容易。</p>
+<h2>二、谁有权做哪个决定？</h2>
+<p>界面上的按钮只负责发出“申请验收”的动作。业务规则要判断交付物是否已经提交、操作人能否批准。支付服务负责执行转账，何时付款、怎样判断一场活动已经完结，则要由平台自己定义。</p>
+<h2>三、哪一次失误代价最大？</h2>
+<p>当时，支付服务已把余额自动转到团队的银行账户，向创作者付款时可用余额不足。后台没有逐笔检查结果，直接结束了活动。团队随后把审批和付款拆开，暂时分别人工处理，并在款项发出后才允许完成活动。</p>
+<p>下面用一个简化流程表示这项改动。付款失败不会抹掉已经通过的验收结果。</p>
+<div class="diagram rendered-diagram" aria-label="流程图"><pre class="mermaid">flowchart TD
+ A[&quot;提交成果&quot;] --&gt; B{&quot;验收通过？&quot;}
+ B --&gt;|否| C[&quot;退回修改&quot;]
+ B --&gt;|是| D[&quot;等待发款&quot;]
+ D --&gt; E[&quot;发款后核对回执&quot;]
+ E --&gt; F{&quot;都成功了？&quot;}
+ F --&gt;|否| G[&quot;列出待核款项&quot;]
+ F --&gt;|是| H[&quot;完成活动&quot;]
+</pre></div><h2>四、哪些决定上线后很难改？</h2>
+<p>品牌用美元付款，创作者也想收美元。若平台一律先换成欧元，结算时再换回美元，就多了两次兑换。选定活动币种之后，订单、平台费用和历史付款记录都依赖它。相比日后随时能换掉的图标，币种和完成条件更值得在开工前讨论。</p>
+<h2>试着验收这个功能</h2>
+<p>准备三位虚拟创作者，让模拟服务返回两笔成功、一笔失败。正确的后台应该保留三份验收记录，清楚标出哪一笔需要核对，并且禁止把活动标成已完成。可以结合<a href="video--eB_nyY3Oc4.html">上期的安全重试练习</a>，再验证恢复时不会重复付款。</p>
+<h2>原视频时间点</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=_cF7QPGDMB4&amp;t=61s">1:01</a> 从合作流程判断第一版到底需要做多大。</li>
+<li><a href="https://www.youtube.com/watch?v=_cF7QPGDMB4&amp;t=242s">4:02</a> 把界面动作、审批规则和支付拆开。</li>
+<li><a href="https://www.youtube.com/watch?v=_cF7QPGDMB4&amp;t=341s">5:41</a> 逐项考虑误批、资料错误和重复操作的后果。</li>
+<li><a href="https://www.youtube.com/watch?v=_cF7QPGDMB4&amp;t=380s">6:20</a> 复盘三笔付款失败但后台仍显示完成的经历。</li>
+<li><a href="https://www.youtube.com/watch?v=_cF7QPGDMB4&amp;t=474s">7:54</a> 比较币种方案带来的换汇成本和后续改动。</li>
+<li><a href="https://www.youtube.com/watch?v=_cF7QPGDMB4&amp;t=690s">11:30</a> 把设计时间留给出错代价高、又难撤回的决定。</li>
+</ul>
+<p><a href="https://www.youtube.com/watch?v=_cF7QPGDMB4">原视频</a></p>
+</article>
+</main>
+</body></html>
